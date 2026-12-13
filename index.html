@@ -371,114 +371,6 @@
       </div>
 
       <!-- =====================================================================
-           LEVEL-UP SKILL SELECTION MODAL
-           ===================================================================== -->
-      <div
-        id="start-overlay"
-        class="absolute inset-0 z-40 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto custom-scroll"
-      >
-        <div class="w-full max-w-md rounded-3xl bg-gradient-to-b from-teal-950/95 via-slate-900/95 to-slate-950/98 border border-emerald-400/30 p-5 sm:p-6 text-white shadow-2xl my-auto">
-          <div class="text-center mb-4">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-[11px] font-extrabold uppercase tracking-wider mb-2">
-              <span>⚔️</span> Đấu Trường Sinh Tồn Roguelike
-            </div>
-            <h1 class="text-2xl sm:text-3xl font-black tracking-tight bg-gradient-to-r from-emerald-200 via-teal-100 to-amber-200 bg-clip-text text-transparent">
-              LƯỠI LIỀM HỖN CHIẾN
-            </h1>
-            <p class="text-xs sm:text-sm text-teal-200/80 mt-1">
-              Chọn độ khó để bước vào đấu trường. Độ khó càng cao, kẻ địch càng hung hãn và lựa chọn kỹ năng khi lên cấp càng khắt khe!
-            </p>
-          </div>
-
-          <div class="grid grid-cols-1 gap-2.5" id="difficulty-list">
-            <!-- Dễ -->
-            <button
-              type="button"
-              data-diff="easy"
-              class="diff-card game-btn text-left rounded-2xl p-3.5 bg-gradient-to-r from-emerald-950/90 to-teal-950/70 border border-emerald-400/35 hover:border-emerald-300 cursor-pointer"
-            >
-              <div class="flex items-center justify-between">
-                <div class="flex items-center gap-2">
-                  <span class="text-lg">🌿</span>
-                  <span class="font-extrabold text-base text-emerald-300">Dễ</span>
-                </div>
-                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/30">
-                  3 Thẻ Kỹ Năng • Tỷ Lệ Hiếm Cao
-                </span>
-              </div>
-              <p class="text-[11px] text-teal-100/80 mt-1.5 leading-relaxed">
-                Quái 75% máu &amp; sát thương • Lên cấp nhanh • Hiệu ứng kỹ năng &amp; hồi máu đạt 115% sức mạnh.
-              </p>
-            </button>
-
-            <!-- Khó Vừa -->
-            <button
-              type="button"
-              data-diff="normal"
-              class="diff-card game-btn text-left rounded-2xl p-3.5 bg-gradient-to-r from-sky-950/90 to-slate-900/80 border border-sky-400/35 hover:border-sky-300 cursor-pointer"
-            >
-              <div class="flex items-center justify-between">
-                <div class="flex items-center gap-2">
-                  <span class="text-lg">⚔️</span>
-                  <span class="font-extrabold text-base text-sky-300">Khó Vừa</span>
-                </div>
-                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-sky-500/20 text-sky-200 border border-sky-400/30">
-                  3 Thẻ Kỹ Năng • Cân Bằng
-                </span>
-              </div>
-              <p class="text-[11px] text-slate-200/80 mt-1.5 leading-relaxed">
-                Quái 100% chỉ số chuẩn • Tốc độ xuất hiện cân bằng • Chỉ số kỹ năng tiêu chuẩn 100%.
-              </p>
-            </button>
-
-            <!-- Khó -->
-            <button
-              type="button"
-              data-diff="hard"
-              class="diff-card game-btn text-left rounded-2xl p-3.5 bg-gradient-to-r from-amber-950/90 to-orange-950/70 border border-amber-400/40 hover:border-amber-300 cursor-pointer"
-            >
-              <div class="flex items-center justify-between">
-                <div class="flex items-center gap-2">
-                  <span class="text-lg">🔥</span>
-                  <span class="font-extrabold text-base text-amber-300">Khó</span>
-                </div>
-                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-200 border border-amber-400/30">
-                  3 Thẻ Khắt Khe • Ít Thẻ Vàng
-                </span>
-              </div>
-              <p class="text-[11px] text-amber-100/80 mt-1.5 leading-relaxed">
-                Quái 135% máu &amp; sát thương, vòng đao quay nhanh • Tỷ lệ ra kỹ năng Sử Thi/Huyền Thoại giảm mạnh, hồi máu giảm 20%.
-              </p>
-            </button>
-
-            <!-- Siêu Khó -->
-            <button
-              type="button"
-              data-diff="nightmare"
-              class="diff-card game-btn text-left rounded-2xl p-3.5 bg-gradient-to-r from-rose-950/95 to-purple-950/80 border border-rose-500/50 hover:border-rose-300 cursor-pointer"
-            >
-              <div class="flex items-center justify-between">
-                <div class="flex items-center gap-2">
-                  <span class="text-lg">💀</span>
-                  <span class="font-extrabold text-base text-rose-300">Siêu Khó</span>
-                </div>
-                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-rose-500/25 text-rose-200 border border-rose-400/40">
-                  Chỉ 2 Thẻ Chọn • Siêu Khắt Khe
-                </span>
-              </div>
-              <p class="text-[11px] text-rose-100/85 mt-1.5 leading-relaxed">
-                Quái 180% máu &amp; sát thương, Tinh Anh xuất hiện sớm • Mỗi lần lên cấp chỉ được chọn 1 trong 2 thẻ, cực hiếm thẻ cấp cao &amp; hồi máu giảm 35%.
-              </p>
-            </button>
-          </div>
-
-          <div class="mt-4 pt-3 border-t border-white/10 text-center text-[11px] text-emerald-200/85 font-semibold">
-            ✨ Mỗi lần tăng cấp tự động tăng <span class="text-emerald-300 font-extrabold">+10% Máu Tối Đa</span> &amp; <span class="text-sky-300 font-extrabold">+10% Giáp</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- =====================================================================
            LEVEL-UP SKILL SELECTION MODAL (Requirements 1, 2 & 3)
            ===================================================================== -->
       <div
@@ -2464,7 +2356,9 @@
 
       // Difficulty card click handlers
       document.querySelectorAll('.diff-card').forEach((btn) => {
-        btn.addEventListener('click', () => {
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
           const diffKey = btn.getAttribute('data-diff');
           startNewGame(diffKey);
         });
