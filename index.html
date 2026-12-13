@@ -246,7 +246,7 @@
                 </span>
               </div>
               <p class="text-[11px] text-teal-100/80 mt-1.5 leading-relaxed">
-                Biển quái đông 110% cày cực đã tay • Máu &amp; sát thương quái 85% • Tỷ lệ thẻ Hiếm/Huyền Thoại cao, hồi máu 120%.
+                Quái đông 110%, chỉ số 100% • Đầy đủ 3 thẻ kỹ năng &amp; sức mạnh chuẩn • XP tăng dần theo từng cấp.
               </p>
             </button>
 
@@ -262,11 +262,11 @@
                   <span class="font-extrabold text-base text-sky-300">Khó Vừa</span>
                 </div>
                 <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-sky-500/20 text-sky-200 border border-sky-400/30">
-                  Quái 135% • 3 Thẻ Cân Bằng
+                  Quái 135% • Trâu Hơn
                 </span>
               </div>
               <p class="text-[11px] text-slate-200/80 mt-1.5 leading-relaxed">
-                Quái đông 135%, chỉ số 105% • Nhịp độ giao tranh dồn dập • Chỉ số kỹ năng tiêu chuẩn 100%.
+                Quái đông 135%, máu 145%, giáp &amp; sát thương 125% • Yêu cầu XP cao hơn • Đầy đủ 3 thẻ kỹ năng.
               </p>
             </button>
 
@@ -282,11 +282,11 @@
                   <span class="font-extrabold text-base text-amber-300">Khó</span>
                 </div>
                 <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-200 border border-amber-400/30">
-                  Quái 175% • Thẻ Khắt Khe
+                  Quái 175% • Rất Trâu
                 </span>
               </div>
               <p class="text-[11px] text-amber-100/80 mt-1.5 leading-relaxed">
-                Quái đông 175%, chỉ số 135% • Ít thẻ Sử Thi/Huyền Thoại, hiệu quả hồi máu giảm còn 80%.
+                Quái đông 175%, máu 215%, giáp &amp; sát thương 160% • Lên cấp chậm hơn • Đầy đủ 3 thẻ kỹ năng.
               </p>
             </button>
 
@@ -302,11 +302,11 @@
                   <span class="font-extrabold text-base text-rose-300">Siêu Khó</span>
                 </div>
                 <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-rose-500/25 text-rose-200 border border-rose-400/40">
-                  Quái 220%+ • Chỉ 2 Thẻ Chọn
+                  Quái 220%+ • Cực Trâu Bò
                 </span>
               </div>
               <p class="text-[11px] text-rose-100/85 mt-1.5 leading-relaxed">
-                Biển quái 220%+ kèm nhiều Tinh Anh vòng đao • Chỉ số 180% • Mỗi lần lên cấp chỉ được chọn 1 trong 2 thẻ.
+                Biển quái 220%+, máu 310%, giáp &amp; sát thương 210% • XP leo dốc mạnh • Đầy đủ 3 thẻ kỹ năng.
               </p>
             </button>
           </div>
@@ -541,81 +541,89 @@
         id: 'easy',
         name: 'Dễ',
         badgeClass: 'text-emerald-300',
-        enemyHpMult: 0.85,
-        enemyDmgMult: 0.85,
-        enemySpeedMult: 0.92,
-        enemyBladeOmegaMult: 0.85,
-        xpReqMult: 0.88,
+        enemyHpMult: 1.0,
+        enemyArmor: 6,
+        enemyDmgMult: 1.0,
+        enemySpeedMult: 0.96,
+        enemyBladeOmegaMult: 0.95,
+        baseXpReq: 14,
+        xpReqMult: 1.0,
         maxEnemiesBase: 26, // ~110% density
         spawnIntervalMult: 0.92,
         batchSizeMin: 2,
         batchSizeMax: 4,
-        eliteInterval: 26,
+        eliteInterval: 24,
         skillChoiceCount: 3,
-        skillPowerMult: 1.15,
-        healEfficiencyMult: 1.2,
-        rarityWeights: { common: 35, rare: 38, epic: 19, legendary: 8 },
-        strictNote: '3 lựa chọn kỹ năng • Tỷ lệ thẻ Hiếm/Huyền Thoại cao'
+        skillPowerMult: 1.0,
+        healEfficiencyMult: 1.0,
+        rarityWeights: { common: 44, rare: 34, epic: 16, legendary: 6 },
+        strictNote: '3 lựa chọn kỹ năng đầy đủ • Quái chỉ số chuẩn (100%)'
       },
       normal: {
         id: 'normal',
         name: 'Khó Vừa',
         badgeClass: 'text-sky-300',
-        enemyHpMult: 1.05,
-        enemyDmgMult: 1.05,
-        enemySpeedMult: 1.0,
-        enemyBladeOmegaMult: 1.0,
-        xpReqMult: 1.0,
+        enemyHpMult: 1.45,
+        enemyArmor: 18,
+        enemyDmgMult: 1.25,
+        enemySpeedMult: 1.04,
+        enemyBladeOmegaMult: 1.08,
+        baseXpReq: 18,
+        xpReqMult: 1.15,
         maxEnemiesBase: 32, // 135% density
         spawnIntervalMult: 0.82,
         batchSizeMin: 2,
         batchSizeMax: 5,
-        eliteInterval: 21,
+        eliteInterval: 20,
         skillChoiceCount: 3,
         skillPowerMult: 1.0,
         healEfficiencyMult: 1.0,
-        rarityWeights: { common: 50, rare: 32, epic: 13, legendary: 5 },
-        strictNote: '3 lựa chọn kỹ năng • Chỉ số cân bằng chuẩn'
+        rarityWeights: { common: 44, rare: 34, epic: 16, legendary: 6 },
+        strictNote: '3 lựa chọn kỹ năng đầy đủ • Quái trâu hơn (145% Máu • 125% ST)'
       },
       hard: {
         id: 'hard',
         name: 'Khó',
         badgeClass: 'text-amber-300',
-        enemyHpMult: 1.35,
-        enemyDmgMult: 1.35,
-        enemySpeedMult: 1.12,
-        enemyBladeOmegaMult: 1.22,
-        xpReqMult: 1.16,
+        enemyHpMult: 2.15,
+        enemyArmor: 34,
+        enemyDmgMult: 1.6,
+        enemySpeedMult: 1.14,
+        enemyBladeOmegaMult: 1.24,
+        baseXpReq: 24,
+        xpReqMult: 1.32,
         maxEnemiesBase: 42, // 175% density
         spawnIntervalMult: 0.68,
         batchSizeMin: 3,
         batchSizeMax: 6,
-        eliteInterval: 16,
+        eliteInterval: 15,
         skillChoiceCount: 3,
-        skillPowerMult: 0.9,
-        healEfficiencyMult: 0.8,
-        rarityWeights: { common: 66, rare: 24, epic: 8, legendary: 2 },
-        strictNote: '3 lựa chọn khắt khe • Ít thẻ Sử Thi & giảm 20% hồi máu'
+        skillPowerMult: 1.0,
+        healEfficiencyMult: 1.0,
+        rarityWeights: { common: 44, rare: 34, epic: 16, legendary: 6 },
+        strictNote: '3 lựa chọn kỹ năng đầy đủ • Quái rất trâu (215% Máu • 160% ST)'
       },
       nightmare: {
         id: 'nightmare',
         name: 'Siêu Khó',
         badgeClass: 'text-rose-300',
-        enemyHpMult: 1.8,
-        enemyDmgMult: 1.75,
-        enemySpeedMult: 1.24,
-        enemyBladeOmegaMult: 1.4,
-        xpReqMult: 1.32,
+        enemyHpMult: 3.1,
+        enemyArmor: 55,
+        enemyDmgMult: 2.1,
+        enemySpeedMult: 1.26,
+        enemyBladeOmegaMult: 1.42,
+        baseXpReq: 32,
+        xpReqMult: 1.5,
         maxEnemiesBase: 54, // 220%+ density
         spawnIntervalMult: 0.55,
         batchSizeMin: 4,
         batchSizeMax: 8,
-        eliteInterval: 12,
-        skillChoiceCount: 2,
-        skillPowerMult: 0.85,
-        healEfficiencyMult: 0.65,
-        rarityWeights: { common: 76, rare: 18, epic: 5, legendary: 1 },
-        strictNote: 'Chỉ 2 thẻ lựa chọn • Cực hiếm thẻ cao cấp & giảm 35% hồi máu'
+        eliteInterval: 11,
+        skillChoiceCount: 3,
+        skillPowerMult: 1.0,
+        healEfficiencyMult: 1.0,
+        rarityWeights: { common: 44, rare: 34, epic: 16, legendary: 6 },
+        strictNote: '3 lựa chọn kỹ năng đầy đủ • Quái cực trâu bò (310% Máu • 210% ST)'
       }
     };
 
@@ -666,7 +674,7 @@
         maxLevel: 6,
         describe: (lv, rMult, diff) => {
           const count = 3 + (lv - 1);
-          const dmg = Math.round((24 + lv * 9) * rMult * diff.skillPowerMult);
+          const dmg = Math.round((13 + lv * 5.5) * rMult * diff.skillPowerMult);
           return `Tự động bắn <b class="text-sky-300">${count} mũi tên năng lượng</b> truy tìm kẻ địch gần nhất, gây <b class="text-amber-300">${dmg} sát thương</b>.`;
         }
       },
@@ -676,7 +684,7 @@
         maxLevel: 6,
         describe: (lv, rMult, diff) => {
           const count = lv >= 4 ? 3 : lv >= 2 ? 2 : 1;
-          const dmg = Math.round((68 + lv * 24) * rMult * diff.skillPowerMult);
+          const dmg = Math.round((34 + lv * 13) * rMult * diff.skillPowerMult);
           return `Triệu hồi <b class="text-orange-300">${count} thiên thạch</b> giáng xuống nổ diện rộng (<b class="text-amber-300">${dmg} ST</b>) và thiêu đốt mặt đất.`;
         }
       },
@@ -686,7 +694,7 @@
         maxLevel: 6,
         describe: (lv, rMult, diff) => {
           const bounces = 3 + lv;
-          const dmg = Math.round((36 + lv * 14) * rMult * diff.skillPowerMult);
+          const dmg = Math.round((19 + lv * 8) * rMult * diff.skillPowerMult);
           return `Giáng tia sét giật chuỗi qua <b class="text-cyan-300">${bounces} mục tiêu</b> liên tiếp (<b class="text-amber-300">${dmg} ST</b>) và làm tê liệt địch.`;
         }
       },
@@ -695,7 +703,7 @@
         name: 'Lưỡi Dao Bão Táp',
         maxLevel: 6,
         describe: (lv, rMult, diff) => {
-          const bonusPct = Math.round(18 * rMult * diff.skillPowerMult);
+          const bonusPct = Math.round(12 * rMult * diff.skillPowerMult);
           return `Tăng thêm <b class="text-emerald-300">+2 Lưỡi Liềm</b>, tăng tốc độ quay vòng đao và cộng <b class="text-amber-300">+${bonusPct}% sát thương đao</b>.`;
         }
       },
@@ -704,7 +712,7 @@
         name: 'Hào Quang Băng Giá',
         maxLevel: 6,
         describe: (lv, rMult, diff) => {
-          const dmg = Math.round((32 + lv * 15) * rMult * diff.skillPowerMult);
+          const dmg = Math.round((17 + lv * 8.5) * rMult * diff.skillPowerMult);
           return `Định kỳ tỏa sóng hàn băng xung quanh gây <b class="text-sky-300">${dmg} ST</b> và làm chậm <b class="text-cyan-200">45% tốc độ</b> quái trong 2.8 giây.`;
         }
       },
@@ -713,8 +721,8 @@
         name: 'Cuồng Nộ Sát Thương',
         maxLevel: 6,
         describe: (lv, rMult, diff) => {
-          const bonus = Math.round((16 + lv * 5) * rMult * diff.skillPowerMult);
-          return `Khuếch đại <b class="text-amber-300">+${bonus}% toàn bộ sát thương</b> kỹ năng &amp; vũ khí, đồng thời tăng <b class="text-emerald-300">+8% tốc chạy</b>.`;
+          const bonus = Math.round((11 + lv * 4) * rMult * diff.skillPowerMult);
+          return `Khuếch đại <b class="text-amber-300">+${bonus}% toàn bộ sát thương</b> kỹ năng &amp; vũ khí, đồng thời tăng <b class="text-emerald-300">+6% tốc chạy</b>.`;
         }
       }
     };
@@ -1563,7 +1571,7 @@
           kills: 0,
           level: 1,
           xp: 0,
-          xpToNext: Math.max(4, Math.round(6 * diff.xpReqMult)),
+          xpToNext: diff.baseXpReq,
           pendingLevelUps: 0,
           combo: 0,
           comboTimer: 0,
@@ -1594,7 +1602,7 @@
             orbitRadius: 78,
             orbitAngle: 0,
             omega: 3.15,
-            bladeDamage: 24,
+            bladeDamage: 14,
             globalDamageMult: 1.0,
             level: 1,
             skills: {
@@ -1688,10 +1696,10 @@
 
         const roll = Math.random();
         const chosen = kind || (roll < 0.22 ? 'monk' : roll < 0.64 ? 'stalker' : 'demoness');
-        const timeScale = 1 + (state.survivalTime / 60) * 0.22 + (state.level - 1) * 0.11;
+        const timeScale = 1 + (state.survivalTime / 45) * 0.34 + (state.level - 1) * 0.16;
 
         if (chosen === 'demoness') {
-          const hp = Math.round(125 * timeScale * diff.enemyHpMult);
+          const hp = Math.round(230 * timeScale * diff.enemyHpMult);
           state.enemies.push({
             kind: 'demoness',
             x: sx,
@@ -1702,7 +1710,8 @@
             radius: 22,
             hp,
             maxHp: hp,
-            contactDamage: Math.round(16 * diff.enemyDmgMult),
+            armor: diff.enemyArmor + 14,
+            contactDamage: Math.round(18 * diff.enemyDmgMult),
             hitFlash: 0,
             hitCooldown: 0,
             slowTimer: 0,
@@ -1717,7 +1726,7 @@
             xpValue: 3
           });
         } else if (chosen === 'monk') {
-          const hp = Math.round(88 * timeScale * diff.enemyHpMult);
+          const hp = Math.round(155 * timeScale * diff.enemyHpMult);
           state.enemies.push({
             kind: 'monk',
             x: sx,
@@ -1728,7 +1737,8 @@
             radius: 20,
             hp,
             maxHp: hp,
-            contactDamage: Math.round(14 * diff.enemyDmgMult),
+            armor: diff.enemyArmor + 8,
+            contactDamage: Math.round(15 * diff.enemyDmgMult),
             hitFlash: 0,
             hitCooldown: 0,
             slowTimer: 0,
@@ -1743,7 +1753,7 @@
             xpValue: 2
           });
         } else {
-          const hp = Math.round(42 * timeScale * diff.enemyHpMult);
+          const hp = Math.round(78 * timeScale * diff.enemyHpMult);
           state.enemies.push({
             kind: 'stalker',
             x: sx,
@@ -1754,7 +1764,8 @@
             radius: 15,
             hp,
             maxHp: hp,
-            contactDamage: Math.round(10 * diff.enemyDmgMult),
+            armor: diff.enemyArmor,
+            contactDamage: Math.round(11 * diff.enemyDmgMult),
             hitFlash: 0,
             hitCooldown: 0,
             slowTimer: 0,
@@ -1817,7 +1828,11 @@
           state.xp -= state.xpToNext;
           state.level += 1;
           state.player.level = state.level;
-          state.xpToNext = Math.round(state.xpToNext * (1.28 + (state.diff.xpReqMult - 1) * 0.25)) + 3;
+          const growthFactor = (1.42 + (state.level - 1) * 0.045) * Math.pow(state.diff.xpReqMult, 0.45);
+          state.xpToNext = Math.max(
+            state.xpToNext + 8,
+            Math.round(state.xpToNext * growthFactor + 6 * state.diff.xpReqMult)
+          );
 
           // Requirement 1: Automatically increase Max HP by +10% and Armor by +10% on every level up!
           const p = state.player;
@@ -1958,11 +1973,11 @@
             p.extraBladePower += 2;
           }
           p.omega += 0.38;
-          p.bladeDamage *= 1 + 0.18 * rarityMult * diff.skillPowerMult;
+          p.bladeDamage *= 1 + 0.12 * rarityMult * diff.skillPowerMult;
         } else if (skillId === 'critMastery') {
-          const bonus = (0.16 + p.skills.critMastery * 0.05) * rarityMult * diff.skillPowerMult;
+          const bonus = (0.11 + p.skills.critMastery * 0.04) * rarityMult * diff.skillPowerMult;
           p.globalDamageMult += bonus;
-          p.speed = Math.min(390, p.speed * 1.08);
+          p.speed = Math.min(390, p.speed * 1.06);
         } else if (skillId === 'homingArrows') {
           p.timers.homingArrows = 0.15; // Trigger immediately for instant visual feedback
         } else if (skillId === 'meteorStrike') {
@@ -1993,7 +2008,9 @@
       // =========================================================================
       function damageEnemy(enemy, rawDamage, hitColor = '#ffffff', hitSound = false) {
         if (!enemy || enemy.hp <= 0) return false;
-        const totalDmg = Math.max(1, Math.round(rawDamage * state.player.globalDamageMult));
+        const enemyArmor = enemy.armor || 0;
+        const armorMitigation = enemyArmor / (enemyArmor + 115);
+        const totalDmg = Math.max(1, Math.round(rawDamage * state.player.globalDamageMult * (1 - armorMitigation)));
         enemy.hp -= totalDmg;
         enemy.hitFlash = 0.11;
 
@@ -2073,7 +2090,7 @@
         if (lv <= 0 || state.enemies.length === 0) return;
 
         const arrowCount = 3 + (lv - 1);
-        const dmg = (24 + lv * 9) * p.skillBonuses.homingArrows * state.diff.skillPowerMult;
+        const dmg = (13 + lv * 5.5) * p.skillBonuses.homingArrows * state.diff.skillPowerMult;
         const targets = findNearestEnemies(p.x, p.y, arrowCount);
 
         sound.playArrow();
@@ -2103,7 +2120,7 @@
         if (lv <= 0) return;
 
         const count = lv >= 4 ? 3 : lv >= 2 ? 2 : 1;
-        const dmg = (68 + lv * 24) * p.skillBonuses.meteorStrike * state.diff.skillPowerMult;
+        const dmg = (34 + lv * 13) * p.skillBonuses.meteorStrike * state.diff.skillPowerMult;
         const targets = findNearestEnemies(p.x, p.y, count);
 
         for (let i = 0; i < count; i++) {
@@ -2137,7 +2154,7 @@
         if (lv <= 0 || state.enemies.length === 0) return;
 
         const maxBounces = 3 + lv;
-        const dmg = (36 + lv * 14) * p.skillBonuses.chainLightning * state.diff.skillPowerMult;
+        const dmg = (19 + lv * 8) * p.skillBonuses.chainLightning * state.diff.skillPowerMult;
         const visited = new Set();
 
         const firstBatch = findNearestEnemies(p.x, p.y, 1);
@@ -2201,7 +2218,7 @@
         if (lv <= 0) return;
 
         const maxRadius = 155 + lv * 22;
-        const dmg = (32 + lv * 15) * p.skillBonuses.frostNova * state.diff.skillPowerMult;
+        const dmg = (17 + lv * 8.5) * p.skillBonuses.frostNova * state.diff.skillPowerMult;
 
         sound.playFrost();
         state.frostWaves.push({
@@ -2773,7 +2790,7 @@
             );
 
             state.orbs.splice(i, 1);
-            grantXp(orb.isSuper ? 3 : 1);
+            grantXp(orb.isSuper ? 2 : 1);
             if (state.pausedForLevelUp) return;
           }
         }
