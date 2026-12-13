@@ -110,67 +110,90 @@
       <!-- Top HUD Bar -->
       <div id="hud-top" class="pointer-events-none absolute top-0 left-0 right-0 z-20 p-2.5 sm:p-3.5 flex flex-col gap-2">
         <div class="flex items-start justify-between gap-2">
-          <!-- Left: HP, XP Bar & Core Stats -->
-          <div class="flex flex-col gap-1.5 flex-1 min-w-0 max-w-[265px]">
-            <!-- HP & XP Card -->
-            <div class="hud-pill rounded-2xl px-3 py-2 text-white">
-              <div class="flex items-center justify-between text-[11px] font-bold mb-1">
-                <span class="text-emerald-300 flex items-center gap-1.5">
-                  <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"></span>
-                  MÁU
-                </span>
-                <span id="hp-text" class="tabular-nums text-emerald-50">100 / 100</span>
-              </div>
-              <div class="w-full h-2.5 rounded-full bg-slate-950/85 overflow-hidden p-[1px] border border-white/10">
-                <div id="hp-bar" class="h-full rounded-full bg-gradient-to-r from-emerald-500 via-lime-400 to-teal-300 transition-all duration-150" style="width: 100%;"></div>
+          <!-- Left: Back/Pause Button + HP, XP Bar & Core Stats -->
+          <div class="flex items-start gap-2 flex-1 min-w-0 max-w-[305px]">
+            <!-- Back / Pause Button -->
+            <button
+              id="pause-btn"
+              type="button"
+              aria-label="Quay lại / Tạm dừng"
+              title="Tạm dừng trận đấu (ESC)"
+              class="pointer-events-auto game-btn hud-pill rounded-2xl w-10 h-10 shrink-0 flex items-center justify-center text-emerald-100 hover:text-amber-300 cursor-pointer"
+            >
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 14 4 9l5-5" />
+                <path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11" />
+              </svg>
+            </button>
+
+            <div class="flex flex-col gap-1.5 flex-1 min-w-0">
+              <!-- HP & XP Card -->
+              <div class="hud-pill rounded-2xl px-3 py-2 text-white">
+                <div class="flex items-center justify-between text-[11px] font-bold mb-1">
+                  <span class="text-emerald-300 flex items-center gap-1.5">
+                    <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"></span>
+                    MÁU
+                  </span>
+                  <span id="hp-text" class="tabular-nums text-emerald-50">100 / 100</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-slate-950/85 overflow-hidden p-[1px] border border-white/10">
+                  <div id="hp-bar" class="h-full rounded-full bg-gradient-to-r from-emerald-500 via-lime-400 to-teal-300 transition-all duration-150" style="width: 100%;"></div>
+                </div>
+
+                <!-- XP Progress Bar -->
+                <div class="flex items-center justify-between text-[10px] font-bold mt-1.5 mb-0.5 text-cyan-200/90">
+                  <span id="lv-label" class="text-amber-300 font-extrabold">Cấp 1</span>
+                  <span id="xp-text" class="tabular-nums">0 / 6 XP</span>
+                </div>
+                <div class="w-full h-1.5 rounded-full bg-slate-950/85 overflow-hidden">
+                  <div id="xp-bar" class="h-full rounded-full bg-gradient-to-r from-cyan-400 via-sky-400 to-indigo-400 transition-all duration-150" style="width: 0%;"></div>
+                </div>
               </div>
 
-              <!-- XP Progress Bar -->
-              <div class="flex items-center justify-between text-[10px] font-bold mt-1.5 mb-0.5 text-cyan-200/90">
-                <span id="lv-label" class="text-amber-300 font-extrabold">Cấp 1</span>
-                <span id="xp-text" class="tabular-nums">0 / 6 XP</span>
-              </div>
-              <div class="w-full h-1.5 rounded-full bg-slate-950/85 overflow-hidden">
-                <div id="xp-bar" class="h-full rounded-full bg-gradient-to-r from-cyan-400 via-sky-400 to-indigo-400 transition-all duration-150" style="width: 0%;"></div>
-              </div>
-            </div>
-
-            <!-- Armor, Blades & Difficulty Badges -->
-            <div class="flex items-center gap-1 flex-wrap">
-              <div class="hud-pill rounded-xl px-2 py-1 text-[11px] font-bold text-sky-200 flex items-center gap-1" title="Giáp giảm sát thương nhận vào">
-                <span>🛡️</span>
-                <span id="armor-label" class="tabular-nums">Giáp 10</span>
-              </div>
-              <div class="hud-pill rounded-xl px-2 py-1 text-[11px] font-bold text-emerald-200 flex items-center gap-1">
-                <span>🌙</span>
-                <span id="blade-count-label" class="tabular-nums">6 Đao</span>
-              </div>
-              <div id="diff-badge" class="hud-pill rounded-xl px-2 py-1 text-[10px] font-extrabold uppercase tracking-wide text-amber-300">
-                Khó Vừa
+              <!-- Armor, Blades & Difficulty Badges -->
+              <div class="flex items-center gap-1 flex-wrap">
+                <div class="hud-pill rounded-xl px-2 py-1 text-[11px] font-bold text-sky-200 flex items-center gap-1" title="Giáp giảm sát thương nhận vào">
+                  <span>🛡️</span>
+                  <span id="armor-label" class="tabular-nums">Giáp 10</span>
+                </div>
+                <div class="hud-pill rounded-xl px-2 py-1 text-[11px] font-bold text-emerald-200 flex items-center gap-1">
+                  <span>🌙</span>
+                  <span id="blade-count-label" class="tabular-nums">6 Đao</span>
+                </div>
+                <div id="diff-badge" class="hud-pill rounded-xl px-2 py-1 text-[10px] font-extrabold uppercase tracking-wide text-amber-300">
+                  Khó Vừa
+                </div>
               </div>
             </div>
           </div>
 
-          <!-- Right: Score, Time, Kills & Sound Toggle -->
-          <div class="flex items-start gap-1.5 shrink-0">
-            <div class="hud-pill rounded-2xl px-2.5 py-1.5 text-right text-white">
-              <div class="flex items-center justify-end gap-1.5 text-[10px] font-bold text-teal-200/80">
-                <span id="time-label" class="tabular-nums">00:00</span>
-                <span>•</span>
-                <span id="kills-label" class="text-emerald-300 tabular-nums">0 Hạ</span>
+          <!-- Right: Score, Time, Kills, Sound Toggle & Mini-Radar -->
+          <div class="flex flex-col items-end gap-1.5 shrink-0">
+            <div class="flex items-start gap-1.5">
+              <div class="hud-pill rounded-2xl px-2.5 py-1.5 text-right text-white">
+                <div class="flex items-center justify-end gap-1.5 text-[10px] font-bold text-teal-200/80">
+                  <span id="time-label" class="tabular-nums">00:00</span>
+                  <span>•</span>
+                  <span id="kills-label" class="text-emerald-300 tabular-nums">0 Hạ</span>
+                </div>
+                <div id="score-label" class="text-sm sm:text-base font-extrabold leading-tight tabular-nums text-white mt-0.5">0</div>
+                <div id="armor-mitigation-label" class="text-[10px] font-semibold text-sky-300/90 tabular-nums">Giảm 9% ST</div>
               </div>
-              <div id="score-label" class="text-sm sm:text-base font-extrabold leading-tight tabular-nums text-white mt-0.5">0</div>
-              <div id="armor-mitigation-label" class="text-[10px] font-semibold text-sky-300/90 tabular-nums">Giảm 9% ST</div>
+
+              <button
+                id="mute-btn"
+                type="button"
+                aria-label="Bật/Tắt Âm Thanh"
+                class="pointer-events-auto game-btn hud-pill rounded-2xl w-10 h-10 flex items-center justify-center text-base text-emerald-100 cursor-pointer"
+              >
+                🔊
+              </button>
             </div>
 
-            <button
-              id="mute-btn"
-              type="button"
-              aria-label="Bật/Tắt Âm Thanh"
-              class="pointer-events-auto game-btn hud-pill rounded-2xl w-10 h-10 flex items-center justify-center text-base text-emerald-100 cursor-pointer"
-            >
-              🔊
-            </button>
+            <!-- Live Mini-Radar showing nearby Elites, Obstacles & Super Orbs -->
+            <div class="hud-pill rounded-full p-1 shadow-lg" title="Radar định vị Tinh Anh & Ngọc lớn">
+              <canvas id="radar-canvas" width="74" height="74" class="rounded-full block" style="width: 74px; height: 74px;"></canvas>
+            </div>
           </div>
         </div>
 
@@ -183,11 +206,172 @@
         id="control-hint"
         class="pointer-events-none absolute bottom-5 left-1/2 -translate-x-1/2 z-20 px-4 py-2 rounded-full hud-pill text-xs font-semibold text-emerald-100/95 text-center whitespace-nowrap transition-opacity duration-500"
       >
-        Chạm kéo màn hình hoặc dùng WASD / Phím mũi tên để di chuyển
+        Chạm kéo màn hình hoặc dùng WASD / Phím mũi tên để khám phá bản đồ vô hạn
       </div>
 
       <!-- =====================================================================
-           START / DIFFICULTY SELECTION OVERLAY (Requirement 3)
+           START / DIFFICULTY SELECTION OVERLAY
+           ===================================================================== -->
+      <div
+        id="start-overlay"
+        class="absolute inset-0 z-40 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto custom-scroll"
+      >
+        <div class="w-full max-w-md rounded-3xl bg-gradient-to-b from-teal-950/95 via-slate-900/95 to-slate-950/98 border border-emerald-400/30 p-5 sm:p-6 text-white shadow-2xl my-auto">
+          <div class="text-center mb-4">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-[11px] font-extrabold uppercase tracking-wider mb-2">
+              <span>⚔️</span> Đấu Trường Vô Hạn • Sinh Tồn
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-black tracking-tight bg-gradient-to-r from-emerald-200 via-teal-100 to-amber-200 bg-clip-text text-transparent">
+              LƯỠI LIỀM HỖN CHIẾN
+            </h1>
+            <p class="text-xs sm:text-sm text-teal-200/80 mt-1">
+              Khám phá tàn tích vô tận, né tránh cột đá &amp; tượng cổ, càn quét biển quái vật và thu thập kỹ năng tối thượng!
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 gap-2.5" id="difficulty-list">
+            <!-- Dễ -->
+            <button
+              type="button"
+              data-diff="easy"
+              class="diff-card game-btn text-left rounded-2xl p-3.5 bg-gradient-to-r from-emerald-950/90 to-teal-950/70 border border-emerald-400/35 hover:border-emerald-300 cursor-pointer"
+            >
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span class="text-lg">🌿</span>
+                  <span class="font-extrabold text-base text-emerald-300">Dễ</span>
+                </div>
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/30">
+                  Quái 110% • 3 Thẻ Kỹ Năng
+                </span>
+              </div>
+              <p class="text-[11px] text-teal-100/80 mt-1.5 leading-relaxed">
+                Biển quái đông 110% cày cực đã tay • Máu &amp; sát thương quái 85% • Tỷ lệ thẻ Hiếm/Huyền Thoại cao, hồi máu 120%.
+              </p>
+            </button>
+
+            <!-- Khó Vừa -->
+            <button
+              type="button"
+              data-diff="normal"
+              class="diff-card game-btn text-left rounded-2xl p-3.5 bg-gradient-to-r from-sky-950/90 to-slate-900/80 border border-sky-400/35 hover:border-sky-300 cursor-pointer"
+            >
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span class="text-lg">⚔️</span>
+                  <span class="font-extrabold text-base text-sky-300">Khó Vừa</span>
+                </div>
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-sky-500/20 text-sky-200 border border-sky-400/30">
+                  Quái 135% • 3 Thẻ Cân Bằng
+                </span>
+              </div>
+              <p class="text-[11px] text-slate-200/80 mt-1.5 leading-relaxed">
+                Quái đông 135%, chỉ số 105% • Nhịp độ giao tranh dồn dập • Chỉ số kỹ năng tiêu chuẩn 100%.
+              </p>
+            </button>
+
+            <!-- Khó -->
+            <button
+              type="button"
+              data-diff="hard"
+              class="diff-card game-btn text-left rounded-2xl p-3.5 bg-gradient-to-r from-amber-950/90 to-orange-950/70 border border-amber-400/40 hover:border-amber-300 cursor-pointer"
+            >
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span class="text-lg">🔥</span>
+                  <span class="font-extrabold text-base text-amber-300">Khó</span>
+                </div>
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-200 border border-amber-400/30">
+                  Quái 175% • Thẻ Khắt Khe
+                </span>
+              </div>
+              <p class="text-[11px] text-amber-100/80 mt-1.5 leading-relaxed">
+                Quái đông 175%, chỉ số 135% • Ít thẻ Sử Thi/Huyền Thoại, hiệu quả hồi máu giảm còn 80%.
+              </p>
+            </button>
+
+            <!-- Siêu Khó -->
+            <button
+              type="button"
+              data-diff="nightmare"
+              class="diff-card game-btn text-left rounded-2xl p-3.5 bg-gradient-to-r from-rose-950/95 to-purple-950/80 border border-rose-500/50 hover:border-rose-300 cursor-pointer"
+            >
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span class="text-lg">💀</span>
+                  <span class="font-extrabold text-base text-rose-300">Siêu Khó</span>
+                </div>
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-rose-500/25 text-rose-200 border border-rose-400/40">
+                  Quái 220%+ • Chỉ 2 Thẻ Chọn
+                </span>
+              </div>
+              <p class="text-[11px] text-rose-100/85 mt-1.5 leading-relaxed">
+                Biển quái 220%+ kèm nhiều Tinh Anh vòng đao • Chỉ số 180% • Mỗi lần lên cấp chỉ được chọn 1 trong 2 thẻ.
+              </p>
+            </button>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-white/10 text-center text-[11px] text-emerald-200/85 font-semibold">
+            ✨ Mỗi lần tăng cấp tự động tăng <span class="text-emerald-300 font-extrabold">+10% Máu Tối Đa</span> &amp; <span class="text-sky-300 font-extrabold">+10% Giáp</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- =====================================================================
+           PAUSE / BACK CONFIRMATION MODAL (Requirement 1)
+           ===================================================================== -->
+      <div
+        id="pause-overlay"
+        class="hidden absolute inset-0 z-40 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-5"
+      >
+        <div class="w-full max-w-sm rounded-3xl bg-gradient-to-b from-teal-950/95 via-slate-900/95 to-slate-950/98 border border-emerald-400/35 p-6 text-center text-white shadow-2xl">
+          <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-amber-400/15 border border-amber-300/35 text-2xl text-amber-300 mb-3">
+            ⏸️
+          </div>
+          <h2 class="text-2xl font-black tracking-tight text-white">Tạm Dừng Trận Đấu</h2>
+          <p class="text-xs sm:text-sm text-teal-200/80 mt-1.5">
+            Bạn muốn tiếp tục chiến đấu hay thoát ra màn hình chọn độ khó?
+          </p>
+
+          <div class="mt-4 rounded-2xl bg-white/5 border border-white/10 px-4 py-2.5 flex items-center justify-around text-xs">
+            <div>
+              <div class="text-teal-200/65 font-semibold">Cấp Độ</div>
+              <div id="pause-level-stat" class="font-extrabold text-amber-300 mt-0.5">Cấp 1</div>
+            </div>
+            <div class="w-[1px] h-7 bg-white/10"></div>
+            <div>
+              <div class="text-teal-200/65 font-semibold">Tiêu Diệt</div>
+              <div id="pause-kills-stat" class="font-extrabold text-emerald-300 mt-0.5">0</div>
+            </div>
+            <div class="w-[1px] h-7 bg-white/10"></div>
+            <div>
+              <div class="text-teal-200/65 font-semibold">Thời Gian</div>
+              <div id="pause-time-stat" class="font-extrabold text-cyan-300 mt-0.5">00:00</div>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-3 mt-5">
+            <button
+              id="resume-btn"
+              type="button"
+              class="game-btn w-full py-3.5 px-5 rounded-2xl font-extrabold text-sm sm:text-base text-slate-950 bg-gradient-to-r from-emerald-400 via-lime-300 to-teal-300 shadow-[0_10px_26px_rgba(52,211,153,0.38)] cursor-pointer"
+            >
+              ▶️ Tiếp tục
+            </button>
+
+            <button
+              id="quit-btn"
+              type="button"
+              class="game-btn w-full py-3.5 px-5 rounded-2xl font-extrabold text-sm sm:text-base text-rose-100 bg-gradient-to-r from-rose-900/90 to-slate-900/95 border border-rose-400/40 hover:border-rose-300 cursor-pointer"
+            >
+              🚪 Thoát game
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- =====================================================================
+           LEVEL-UP SKILL SELECTION MODAL
            ===================================================================== -->
       <div
         id="start-overlay"
@@ -381,196 +565,7 @@
      */
 
     // =========================================================================
-    // 1. DIFFICULTY CONFIGURATIONS & RARITY TABLES (Requirement 3)
-    // =========================================================================
-    const DIFFICULTIES = {
-      easy: {
-        id: 'easy',
-        name: 'Dễ',
-        badgeClass: 'text-emerald-300 border-emerald-400/35',
-        enemyHpMult: 0.75,
-        enemyDmgMult: 0.75,
-        enemySpeedMult: 0.90,
-        enemyBladeOmegaMult: 0.85,
-        spawnIntervalMult: 1.22,
-        eliteInterval: 14,
-        xpReqMult: 0.85,
-        skillChoiceCount: 3,
-        skillPowerMult: 1.15,
-        healEfficiencyMult: 1.20,
-        rarityWeights: { common: 34, rare: 36, epic: 20, legendary: 10 },
-        strictNote: '3 thẻ chọn • Tỷ lệ thẻ Hiếm/Sử Thi/Huyền Thoại cao'
-      },
-      normal: {
-        id: 'normal',
-        name: 'Khó Vừa',
-        badgeClass: 'text-sky-300 border-sky-400/35',
-        enemyHpMult: 1.0,
-        enemyDmgMult: 1.0,
-        enemySpeedMult: 1.0,
-        enemyBladeOmegaMult: 1.0,
-        spawnIntervalMult: 1.0,
-        eliteInterval: 11,
-        xpReqMult: 1.0,
-        skillChoiceCount: 3,
-        skillPowerMult: 1.0,
-        healEfficiencyMult: 1.0,
-        rarityWeights: { common: 48, rare: 32, epic: 14, legendary: 6 },
-        strictNote: '3 thẻ chọn • Tỷ lệ phân bổ cân bằng'
-      },
-      hard: {
-        id: 'hard',
-        name: 'Khó',
-        badgeClass: 'text-amber-300 border-amber-400/40',
-        enemyHpMult: 1.35,
-        enemyDmgMult: 1.35,
-        enemySpeedMult: 1.12,
-        enemyBladeOmegaMult: 1.22,
-        spawnIntervalMult: 0.82,
-        eliteInterval: 8.5,
-        xpReqMult: 1.2,
-        skillChoiceCount: 3,
-        skillPowerMult: 0.90,
-        healEfficiencyMult: 0.80,
-        rarityWeights: { common: 64, rare: 25, epic: 8.5, legendary: 2.5 },
-        strictNote: '3 thẻ khắt khe • Rất ít thẻ Sử Thi/Huyền Thoại, hồi máu 80%'
-      },
-      nightmare: {
-        id: 'nightmare',
-        name: 'Siêu Khó',
-        badgeClass: 'text-rose-300 border-rose-500/50',
-        enemyHpMult: 1.80,
-        enemyDmgMult: 1.75,
-        enemySpeedMult: 1.24,
-        enemyBladeOmegaMult: 1.42,
-        spawnIntervalMult: 0.68,
-        eliteInterval: 6.5,
-        xpReqMult: 1.42,
-        skillChoiceCount: 2, // Only 2 cards offered!
-        skillPowerMult: 0.82,
-        healEfficiencyMult: 0.65,
-        rarityWeights: { common: 75, rare: 19, epic: 5, legendary: 1 },
-        strictNote: 'Chỉ 2 thẻ chọn • Siêu khắt khe, hồi máu 65%'
-      }
-    };
-
-    const RARITY_META = {
-      common: {
-        label: 'Thường',
-        mult: 1.0,
-        border: 'border-slate-400/35 hover:border-slate-200',
-        bg: 'from-slate-900/95 to-slate-800/85',
-        pill: 'bg-slate-600/40 text-slate-200 border-slate-400/30',
-        accent: '#cbd5e1'
-      },
-      rare: {
-        label: 'Hiếm',
-        mult: 1.22,
-        border: 'border-sky-400/45 hover:border-sky-300',
-        bg: 'from-sky-950/95 to-slate-900/90',
-        pill: 'bg-sky-500/25 text-sky-200 border-sky-400/40',
-        accent: '#38bdf8'
-      },
-      epic: {
-        label: 'Sử Thi',
-        mult: 1.45,
-        border: 'border-purple-400/55 hover:border-purple-300',
-        bg: 'from-purple-950/95 to-slate-900/90',
-        pill: 'bg-purple-500/25 text-purple-200 border-purple-400/45',
-        accent: '#c084fc'
-      },
-      legendary: {
-        label: 'Huyền Thoại',
-        mult: 1.75,
-        border: 'border-amber-400/70 hover:border-amber-200',
-        bg: 'from-amber-950/95 via-orange-950/80 to-slate-900/95',
-        pill: 'bg-amber-500/25 text-amber-200 border-amber-300/50',
-        accent: '#fbbf24'
-      }
-    };
-
-    // =========================================================================
-    // 2. SKILL CATALOG (Requirement 2)
-    // =========================================================================
-    const SKILL_DEFS = {
-      vampiric: {
-        id: 'vampiric',
-        name: 'Hút Máu Diệt Quái',
-        icon: '🩸',
-        maxLevel: 5,
-        describe: (nextLv, rarityMult, diff) => {
-          const basePct = 1.0 + (nextLv - 1) * 0.5;
-          const effPct = (basePct * rarityMult * diff.healEfficiencyMult).toFixed(2);
-          return `Hạ gục quái hấp thụ tinh huyết, hồi ngay ${effPct}% Máu Tối Đa (kèm luồng linh hồn đỏ bay về hồi phục).`;
-        }
-      },
-      homingArrows: {
-        id: 'homingArrows',
-        name: 'Mũi Tên Truy Đuổi',
-        icon: '🏹',
-        maxLevel: 5,
-        describe: (nextLv, rarityMult, diff) => {
-          const count = 3 + (nextLv - 1);
-          const dmg = Math.round((24 + nextLv * 9) * rarityMult * diff.skillPowerMult);
-          return `Tự động phóng ${count} mũi tên năng lượng uốn lượn truy tìm mục tiêu gần nhất, gây ${dmg} sát thương phép.`;
-        }
-      },
-      meteorStrike: {
-        id: 'meteorStrike',
-        name: 'Thiên Thạch Cầu Lửa',
-        icon: '☄️',
-        maxLevel: 5,
-        describe: (nextLv, rarityMult, diff) => {
-          const count = nextLv >= 4 ? 3 : nextLv >= 2 ? 2 : 1;
-          const dmg = Math.round((68 + nextLv * 24) * rarityMult * diff.skillPowerMult);
-          return `Triệu hồi ${count} thiên thạch rực lửa giáng xuống cụm quái, gây ${dmg} sát thương nổ diện rộng & thiêu đốt mặt đất.`;
-        }
-      },
-      chainLightning: {
-        id: 'chainLightning',
-        name: 'Thiên Lôi Giáng Thế',
-        icon: '⚡',
-        maxLevel: 5,
-        describe: (nextLv, rarityMult, diff) => {
-          const bounces = 3 + nextLv;
-          const dmg = Math.round((36 + nextLv * 14) * rarityMult * diff.skillPowerMult);
-          return `Giáng tia sét xanh tím truyền qua ${bounces} kẻ địch liên tiếp, gây ${dmg} sát thương và làm choáng nhẹ.`;
-        }
-      },
-      stormBlades: {
-        id: 'stormBlades',
-        name: 'Lưỡi Dao Bão Táp',
-        icon: '🌙',
-        maxLevel: 5,
-        describe: (nextLv, rarityMult, diff) => {
-          const dmgBonus = Math.round(18 * rarityMult * diff.skillPowerMult);
-          return `Tăng thêm +2 lưỡi đao quay quanh người, mở rộng vòng quay, tăng tốc xoay và cộng +${dmgBonus}% sát thương đao.`;
-        }
-      },
-      frostNova: {
-        id: 'frostNova',
-        name: 'Hào Quang Băng Giá',
-        icon: '❄️',
-        maxLevel: 5,
-        describe: (nextLv, rarityMult, diff) => {
-          const dmg = Math.round((32 + nextLv * 15) * rarityMult * diff.skillPowerMult);
-          return `Tỏa sóng xung kích băng tinh mỗi vài giây, gây ${dmg} sát thương và làm chậm 45% tốc chạy quái xung quanh.`;
-        }
-      },
-      critMastery: {
-        id: 'critMastery',
-        name: 'Cuồng Nộ Sát Thương',
-        icon: '🔥',
-        maxLevel: 5,
-        describe: (nextLv, rarityMult, diff) => {
-          const pct = Math.round((16 + nextLv * 5) * rarityMult * diff.skillPowerMult);
-          return `Tăng +${pct}% toàn bộ sát thương kỹ năng & lưỡi đao, đồng thời tăng +8% tốc độ di chuyển linh hoạt.`;
-        }
-      }
-    };
-
-    // =========================================================================
-    // 3. SYNTHESIZED WEB AUDIO SOUND ENGINE
+    // 1. WEB AUDIO SYNTHESIZED SOUND ENGINE (No external audio files)
     // =========================================================================
     class SoundEngine {
       constructor() {
@@ -579,15 +574,13 @@
       }
 
       unlock() {
-        try {
-          if (!this.ctx) {
-            const AudioContext = window.AudioContext || window.webkitAudioContext;
-            if (AudioContext) this.ctx = new AudioContext();
-          }
-          if (this.ctx && this.ctx.state === 'suspended') {
-            this.ctx.resume();
-          }
-        } catch (err) {}
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) this.ctx = new AudioCtx();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume().catch(() => {});
+        }
       }
 
       toggleMute() {
@@ -595,294 +588,691 @@
         return this.muted;
       }
 
-      playTone(freqStart, freqEnd, duration, type = 'sine', peakGain = 0.1) {
-        if (this.muted) return;
-        this.unlock();
-        if (!this.ctx) return;
+      playTone(freq, endFreq, duration, type = 'sine', gainVal = 0.08) {
+        if (this.muted || !this.ctx) return;
         try {
           const now = this.ctx.currentTime;
           const osc = this.ctx.createOscillator();
           const gain = this.ctx.createGain();
           osc.type = type;
-          osc.frequency.setValueAtTime(freqStart, now);
-          osc.frequency.exponentialRampToValueAtTime(Math.max(25, freqEnd), now + duration);
-
-          gain.gain.setValueAtTime(0.001, now);
-          gain.gain.linearRampToValueAtTime(peakGain, now + Math.min(0.02, duration * 0.2));
-          gain.gain.exponentialRampToValueAtTime(0.0008, now + duration);
-
+          osc.frequency.setValueAtTime(freq, now);
+          if (endFreq) osc.frequency.exponentialRampToValueAtTime(Math.max(20, endFreq), now + duration);
+          gain.gain.setValueAtTime(gainVal, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
           osc.connect(gain);
           gain.connect(this.ctx.destination);
           osc.start(now);
-          osc.stop(now + duration + 0.01);
-        } catch (err) {}
+          osc.stop(now + duration);
+        } catch (e) {}
       }
 
-      playPickup(combo = 0) {
-        const base = 520 + Math.min(combo, 12) * 35;
-        this.playTone(base, base * 1.48, 0.14, 'sine', 0.1);
+      playPickup(combo = 1) {
+        const base = 520 + Math.min(12, combo) * 35;
+        this.playTone(base, base * 1.45, 0.12, 'triangle', 0.07);
       }
 
       playSlash(isKill = false) {
-        this.playTone(isKill ? 290 : 195, isKill ? 92 : 70, isKill ? 0.14 : 0.075, isKill ? 'triangle' : 'sawtooth', isKill ? 0.1 : 0.05);
-      }
-
-      playArrow() {
-        this.playTone(760, 420, 0.11, 'sine', 0.055);
-      }
-
-      playMeteor() {
-        this.playTone(170, 42, 0.34, 'sawtooth', 0.14);
-      }
-
-      playLightning() {
-        this.playTone(980, 180, 0.16, 'square', 0.075);
-      }
-
-      playFrost() {
-        this.playTone(620, 880, 0.22, 'triangle', 0.075);
+        this.playTone(isKill ? 340 : 240, isKill ? 110 : 90, isKill ? 0.14 : 0.08, 'sawtooth', 0.055);
       }
 
       playLevelUp() {
-        this.playTone(440, 660, 0.16, 'triangle', 0.12);
-        setTimeout(() => this.playTone(660, 990, 0.24, 'triangle', 0.12), 110);
+        this.playTone(440, 660, 0.14, 'triangle', 0.09);
+        setTimeout(() => this.playTone(660, 880, 0.22, 'triangle', 0.09), 90);
       }
 
       playPlayerHurt() {
-        this.playTone(160, 56, 0.22, 'sawtooth', 0.13);
+        this.playTone(170, 58, 0.22, 'sawtooth', 0.1);
+      }
+
+      playArrow() {
+        this.playTone(780, 380, 0.1, 'sine', 0.045);
+      }
+
+      playMeteor() {
+        this.playTone(140, 38, 0.34, 'sawtooth', 0.11);
+      }
+
+      playLightning() {
+        this.playTone(960, 210, 0.16, 'square', 0.05);
+      }
+
+      playFrost() {
+        this.playTone(620, 290, 0.24, 'sine', 0.07);
       }
     }
 
     // =========================================================================
-    // 4. WORLD TERRAIN TEXTURE GENERATOR (2.5D Dark-Teal Arena)
+    // 2. DIFFICULTY CONFIGURATIONS & ROGUELIKE SKILL DEFINITIONS
+    // =========================================================================
+    const DIFFICULTIES = {
+      easy: {
+        id: 'easy',
+        name: 'Dễ',
+        badgeClass: 'text-emerald-300',
+        enemyHpMult: 0.85,
+        enemyDmgMult: 0.85,
+        enemySpeedMult: 0.92,
+        enemyBladeOmegaMult: 0.85,
+        xpReqMult: 0.88,
+        maxEnemiesBase: 26, // ~110% density
+        spawnIntervalMult: 0.92,
+        batchSizeMin: 2,
+        batchSizeMax: 4,
+        eliteInterval: 26,
+        skillChoiceCount: 3,
+        skillPowerMult: 1.15,
+        healEfficiencyMult: 1.2,
+        rarityWeights: { common: 35, rare: 38, epic: 19, legendary: 8 },
+        strictNote: '3 lựa chọn kỹ năng • Tỷ lệ thẻ Hiếm/Huyền Thoại cao'
+      },
+      normal: {
+        id: 'normal',
+        name: 'Khó Vừa',
+        badgeClass: 'text-sky-300',
+        enemyHpMult: 1.05,
+        enemyDmgMult: 1.05,
+        enemySpeedMult: 1.0,
+        enemyBladeOmegaMult: 1.0,
+        xpReqMult: 1.0,
+        maxEnemiesBase: 32, // 135% density
+        spawnIntervalMult: 0.82,
+        batchSizeMin: 2,
+        batchSizeMax: 5,
+        eliteInterval: 21,
+        skillChoiceCount: 3,
+        skillPowerMult: 1.0,
+        healEfficiencyMult: 1.0,
+        rarityWeights: { common: 50, rare: 32, epic: 13, legendary: 5 },
+        strictNote: '3 lựa chọn kỹ năng • Chỉ số cân bằng chuẩn'
+      },
+      hard: {
+        id: 'hard',
+        name: 'Khó',
+        badgeClass: 'text-amber-300',
+        enemyHpMult: 1.35,
+        enemyDmgMult: 1.35,
+        enemySpeedMult: 1.12,
+        enemyBladeOmegaMult: 1.22,
+        xpReqMult: 1.16,
+        maxEnemiesBase: 42, // 175% density
+        spawnIntervalMult: 0.68,
+        batchSizeMin: 3,
+        batchSizeMax: 6,
+        eliteInterval: 16,
+        skillChoiceCount: 3,
+        skillPowerMult: 0.9,
+        healEfficiencyMult: 0.8,
+        rarityWeights: { common: 66, rare: 24, epic: 8, legendary: 2 },
+        strictNote: '3 lựa chọn khắt khe • Ít thẻ Sử Thi & giảm 20% hồi máu'
+      },
+      nightmare: {
+        id: 'nightmare',
+        name: 'Siêu Khó',
+        badgeClass: 'text-rose-300',
+        enemyHpMult: 1.8,
+        enemyDmgMult: 1.75,
+        enemySpeedMult: 1.24,
+        enemyBladeOmegaMult: 1.4,
+        xpReqMult: 1.32,
+        maxEnemiesBase: 54, // 220%+ density
+        spawnIntervalMult: 0.55,
+        batchSizeMin: 4,
+        batchSizeMax: 8,
+        eliteInterval: 12,
+        skillChoiceCount: 2,
+        skillPowerMult: 0.85,
+        healEfficiencyMult: 0.65,
+        rarityWeights: { common: 76, rare: 18, epic: 5, legendary: 1 },
+        strictNote: 'Chỉ 2 thẻ lựa chọn • Cực hiếm thẻ cao cấp & giảm 35% hồi máu'
+      }
+    };
+
+    const RARITY_META = {
+      common: {
+        label: 'Thường',
+        mult: 1.0,
+        bg: 'from-slate-800/95 to-slate-900/95',
+        border: 'border-slate-400/35 hover:border-slate-200',
+        pill: 'bg-slate-500/20 text-slate-200 border-slate-400/30'
+      },
+      rare: {
+        label: 'Hiếm',
+        mult: 1.22,
+        bg: 'from-sky-950/95 to-slate-900/95',
+        border: 'border-sky-400/45 hover:border-sky-300',
+        pill: 'bg-sky-500/20 text-sky-200 border-sky-400/40'
+      },
+      epic: {
+        label: 'Sử Thi',
+        mult: 1.45,
+        bg: 'from-purple-950/95 to-slate-900/95',
+        border: 'border-purple-400/50 hover:border-purple-300',
+        pill: 'bg-purple-500/25 text-purple-200 border-purple-400/45'
+      },
+      legendary: {
+        label: 'Huyền Thoại',
+        mult: 1.75,
+        bg: 'from-amber-950/95 to-orange-950/90',
+        border: 'border-amber-400/65 hover:border-amber-300',
+        pill: 'bg-amber-500/25 text-amber-200 border-amber-300/55'
+      }
+    };
+
+    const SKILL_DEFS = {
+      vampiric: {
+        icon: '🩸',
+        name: 'Hút Máu Diệt Quái',
+        maxLevel: 6,
+        describe: (lv, rMult, diff) => {
+          const pct = ((1.0 + (lv - 1) * 0.5) * rMult * diff.healEfficiencyMult).toFixed(2);
+          return `Tiêu diệt kẻ địch phóng tinh huyết hồi ngay <b class="text-rose-300">${pct}% Máu Tối Đa</b>.`;
+        }
+      },
+      homingArrows: {
+        icon: '🏹',
+        name: 'Mũi Tên Truy Đuổi',
+        maxLevel: 6,
+        describe: (lv, rMult, diff) => {
+          const count = 3 + (lv - 1);
+          const dmg = Math.round((24 + lv * 9) * rMult * diff.skillPowerMult);
+          return `Tự động bắn <b class="text-sky-300">${count} mũi tên năng lượng</b> truy tìm kẻ địch gần nhất, gây <b class="text-amber-300">${dmg} sát thương</b>.`;
+        }
+      },
+      meteorStrike: {
+        icon: '☄️',
+        name: 'Thiên Thạch Cầu Lửa',
+        maxLevel: 6,
+        describe: (lv, rMult, diff) => {
+          const count = lv >= 4 ? 3 : lv >= 2 ? 2 : 1;
+          const dmg = Math.round((68 + lv * 24) * rMult * diff.skillPowerMult);
+          return `Triệu hồi <b class="text-orange-300">${count} thiên thạch</b> giáng xuống nổ diện rộng (<b class="text-amber-300">${dmg} ST</b>) và thiêu đốt mặt đất.`;
+        }
+      },
+      chainLightning: {
+        icon: '⚡',
+        name: 'Thiên Lôi Giáng Thế',
+        maxLevel: 6,
+        describe: (lv, rMult, diff) => {
+          const bounces = 3 + lv;
+          const dmg = Math.round((36 + lv * 14) * rMult * diff.skillPowerMult);
+          return `Giáng tia sét giật chuỗi qua <b class="text-cyan-300">${bounces} mục tiêu</b> liên tiếp (<b class="text-amber-300">${dmg} ST</b>) và làm tê liệt địch.`;
+        }
+      },
+      stormBlades: {
+        icon: '🌪️',
+        name: 'Lưỡi Dao Bão Táp',
+        maxLevel: 6,
+        describe: (lv, rMult, diff) => {
+          const bonusPct = Math.round(18 * rMult * diff.skillPowerMult);
+          return `Tăng thêm <b class="text-emerald-300">+2 Lưỡi Liềm</b>, tăng tốc độ quay vòng đao và cộng <b class="text-amber-300">+${bonusPct}% sát thương đao</b>.`;
+        }
+      },
+      frostNova: {
+        icon: '❄️',
+        name: 'Hào Quang Băng Giá',
+        maxLevel: 6,
+        describe: (lv, rMult, diff) => {
+          const dmg = Math.round((32 + lv * 15) * rMult * diff.skillPowerMult);
+          return `Định kỳ tỏa sóng hàn băng xung quanh gây <b class="text-sky-300">${dmg} ST</b> và làm chậm <b class="text-cyan-200">45% tốc độ</b> quái trong 2.8 giây.`;
+        }
+      },
+      critMastery: {
+        icon: '💥',
+        name: 'Cuồng Nộ Sát Thương',
+        maxLevel: 6,
+        describe: (lv, rMult, diff) => {
+          const bonus = Math.round((16 + lv * 5) * rMult * diff.skillPowerMult);
+          return `Khuếch đại <b class="text-amber-300">+${bonus}% toàn bộ sát thương</b> kỹ năng &amp; vũ khí, đồng thời tăng <b class="text-emerald-300">+8% tốc chạy</b>.`;
+        }
+      }
+    };
+
+    // =========================================================================
+    // 3. SEAMLESS ARENA FLOOR TEXTURE GENERATOR
     // =========================================================================
     function createArenaTerrainCanvas() {
-      const size = 512;
-      const off = document.createElement('canvas');
-      off.width = size;
-      off.height = size;
-      const g = off.getContext('2d');
+      const tile = document.createElement('canvas');
+      tile.width = 256;
+      tile.height = 256;
+      const tctx = tile.getContext('2d');
 
-      const baseGrad = g.createLinearGradient(0, 0, size, size);
-      baseGrad.addColorStop(0, '#225b5f');
-      baseGrad.addColorStop(0.5, '#1b4e52');
-      baseGrad.addColorStop(1, '#246266');
-      g.fillStyle = baseGrad;
-      g.fillRect(0, 0, size, size);
+      tctx.fillStyle = '#1b5054';
+      tctx.fillRect(0, 0, 256, 256);
 
-      let seed = 2026;
-      const rand = () => {
-        seed = (seed * 16807) % 2147483647;
-        return (seed - 1) / 2147483646;
-      };
+      // Subtle stone slabs & mossy veins
+      tctx.strokeStyle = 'rgba(10, 34, 37, 0.34)';
+      tctx.lineWidth = 2;
+      for (let x = 0; x <= 256; x += 64) {
+        tctx.beginPath();
+        tctx.moveTo(x, 0);
+        tctx.lineTo(x, 256);
+        tctx.stroke();
+      }
+      for (let y = 0; y <= 256; y += 64) {
+        tctx.beginPath();
+        tctx.moveTo(0, y);
+        tctx.lineTo(256, y);
+        tctx.stroke();
+      }
 
-      // Organic mist & stone swells
-      for (let i = 0; i < 38; i++) {
-        const cx = rand() * size;
-        const cy = rand() * size;
-        const rx = 38 + rand() * 92;
-        const ry = 28 + rand() * 75;
-        const angle = rand() * Math.PI * 2;
-        const light = rand() > 0.45;
+      // Soft moss patches & highlights
+      const patches = [
+        { x: 48, y: 52, r: 28, c: 'rgba(45, 118, 114, 0.24)' },
+        { x: 176, y: 112, r: 34, c: 'rgba(16, 62, 66, 0.28)' },
+        { x: 110, y: 204, r: 26, c: 'rgba(52, 134, 126, 0.2)' },
+        { x: 220, y: 224, r: 22, c: 'rgba(12, 48, 52, 0.25)' }
+      ];
+      for (let i = 0; i < patches.length; i++) {
+        const p = patches[i];
+        const g = tctx.createRadialGradient(p.x, p.y, 2, p.x, p.y, p.r);
+        g.addColorStop(0, p.c);
+        g.addColorStop(1, 'rgba(27, 80, 84, 0)');
+        tctx.fillStyle = g;
+        tctx.beginPath();
+        tctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        tctx.fill();
+      }
 
-        g.save();
-        g.translate(cx, cy);
-        g.rotate(angle);
-        const blobGrad = g.createRadialGradient(0, 0, 4, 0, 0, Math.max(rx, ry));
-        if (light) {
-          blobGrad.addColorStop(0, 'rgba(76, 156, 156, 0.17)');
-          blobGrad.addColorStop(1, 'rgba(76, 156, 156, 0)');
-        } else {
-          blobGrad.addColorStop(0, 'rgba(11, 36, 40, 0.22)');
-          blobGrad.addColorStop(1, 'rgba(11, 36, 40, 0)');
+      // Tiny rune diamonds at intersections
+      tctx.fillStyle = 'rgba(110, 231, 183, 0.08)';
+      for (let x = 64; x < 256; x += 128) {
+        for (let y = 64; y < 256; y += 128) {
+          tctx.beginPath();
+          tctx.moveTo(x, y - 5);
+          tctx.lineTo(x + 5, y);
+          tctx.lineTo(x, y + 5);
+          tctx.lineTo(x - 5, y);
+          tctx.closePath();
+          tctx.fill();
         }
-        g.fillStyle = blobGrad;
-        g.scale(1, ry / rx);
-        g.beginPath();
-        g.arc(0, 0, rx, 0, Math.PI * 2);
-        g.fill();
-        g.restore();
       }
 
-      // Subtle mineral speckles
-      for (let i = 0; i < 180; i++) {
-        const x = rand() * size;
-        const y = rand() * size;
-        const r = 1 + rand() * 2.6;
-        g.fillStyle = rand() > 0.5 ? 'rgba(142, 224, 218, 0.08)' : 'rgba(9, 28, 32, 0.15)';
-        g.beginPath();
-        g.arc(x, y, r, 0, Math.PI * 2);
-        g.fill();
-      }
-
-      // Faint runic stone cracks
-      g.strokeStyle = 'rgba(10, 32, 36, 0.24)';
-      g.lineWidth = 1.5;
-      for (let i = 0; i < 6; i++) {
-        g.beginPath();
-        let px = rand() * size;
-        let py = rand() * size;
-        g.moveTo(px, py);
-        for (let s = 0; s < 5; s++) {
-          px += (rand() - 0.5) * 95;
-          py += (rand() - 0.5) * 95;
-          g.lineTo(px, py);
-        }
-        g.stroke();
-      }
-
-      return off;
+      return tile;
     }
 
     // =========================================================================
-    // 5. CUSTOM CHARACTER & WEAPON RENDERERS
+    // 4. INFINITE CHUNK OBSTACLE GENERATOR, 2.5D RENDERER & SLIDING PHYSICS
     // =========================================================================
-    function drawCrescentBlade(ctx, x, y, angle, scale = 1, palette = 'emerald', time = 0) {
-      const palettes = {
-        emerald: {
-          outerGlow: 'rgba(52, 211, 153, 0.48)',
-          bodyStart: '#a7f3d0',
-          bodyMid: '#22c55e',
-          bodyEnd: '#065f46',
-          rim: '#ecfdf5',
-          coreHighlight: 'rgba(255, 255, 255, 0.78)'
-        },
-        violet: {
-          outerGlow: 'rgba(192, 132, 252, 0.45)',
-          bodyStart: '#f3e8ff',
-          bodyMid: '#a855f7',
-          bodyEnd: '#581c87',
-          rim: '#faf5ff',
-          coreHighlight: 'rgba(245, 208, 254, 0.72)'
-        },
-        crimson: {
-          outerGlow: 'rgba(248, 113, 113, 0.45)',
-          bodyStart: '#fecaca',
-          bodyMid: '#ef4444',
-          bodyEnd: '#7f1d1d',
-          rim: '#fef2f2',
-          coreHighlight: 'rgba(254, 215, 170, 0.72)'
-        },
-        gold: {
-          outerGlow: 'rgba(250, 204, 21, 0.5)',
-          bodyStart: '#fef9c3',
-          bodyMid: '#eab308',
-          bodyEnd: '#854d0e',
-          rim: '#fefce8',
-          coreHighlight: 'rgba(255, 255, 255, 0.82)'
-        },
-        lime: {
-          outerGlow: 'rgba(163, 230, 53, 0.45)',
-          bodyStart: '#ecfccb',
-          bodyMid: '#84cc16',
-          bodyEnd: '#3f6212',
-          rim: '#f7fee7',
-          coreHighlight: 'rgba(255, 255, 255, 0.72)'
+    const OBSTACLE_CHUNK_SIZE = 520;
+    const OBSTACLE_TYPES = ['pillar', 'statue', 'obelisk', 'crystal', 'altar'];
+
+    function hashChunkCoord(cx, cy, index) {
+      let n = Math.imul(cx, 374761393) + Math.imul(cy, 668265263) + Math.imul(index + 1, 1442695041);
+      n = (n ^ (n >>> 13)) >>> 0;
+      n = Math.imul(n, 1274126177) >>> 0;
+      return ((n ^ (n >>> 16)) >>> 0) / 4294967295;
+    }
+
+    function generateChunkObstacles(cx, cy) {
+      const list = [];
+      const count = 2 + Math.floor(hashChunkCoord(cx, cy, 0) * 3); // 2 to 4 obstacles per chunk
+
+      for (let i = 0; i < count; i++) {
+        const rx = hashChunkCoord(cx, cy, i * 4 + 1);
+        const ry = hashChunkCoord(cx, cy, i * 4 + 2);
+        const rType = hashChunkCoord(cx, cy, i * 4 + 3);
+        const rSize = hashChunkCoord(cx, cy, i * 4 + 4);
+
+        const ox = cx * OBSTACLE_CHUNK_SIZE + 65 + rx * (OBSTACLE_CHUNK_SIZE - 130);
+        const oy = cy * OBSTACLE_CHUNK_SIZE + 65 + ry * (OBSTACLE_CHUNK_SIZE - 130);
+
+        // Keep starting clearing around (0, 0) completely open
+        if (Math.hypot(ox, oy) < 220) continue;
+
+        const type = OBSTACLE_TYPES[Math.floor(rType * OBSTACLE_TYPES.length)];
+        const radius = type === 'altar' ? 32 : type === 'statue' ? 26 : 21 + Math.round(rSize * 7);
+
+        // Avoid overlapping obstacles inside same chunk
+        let tooClose = false;
+        for (let j = 0; j < list.length; j++) {
+          if (Math.hypot(ox - list[j].x, oy - list[j].y) < radius + list[j].radius + 75) {
+            tooClose = true;
+            break;
+          }
         }
-      };
+        if (tooClose) continue;
 
-      const pal = palettes[palette] || palettes.emerald;
-      const pulse = 1 + Math.sin(time * 8 + x * 0.02) * 0.04;
+        list.push({
+          x: ox,
+          y: oy,
+          radius,
+          type,
+          phase: rSize * Math.PI * 2
+        });
+      }
 
+      return list;
+    }
+
+    function resolveCircleObstacleCollision(entity, obstacles) {
+      for (let i = 0; i < obstacles.length; i++) {
+        const ob = obstacles[i];
+        const dx = entity.x - ob.x;
+        const dy = entity.y - ob.y;
+        const minDist = entity.radius + ob.radius;
+        const dist = Math.hypot(dx, dy);
+
+        if (dist < minDist) {
+          if (dist > 0.001) {
+            const overlap = minDist - dist;
+            entity.x += (dx / dist) * overlap;
+            entity.y += (dy / dist) * overlap;
+          } else {
+            entity.x += minDist;
+          }
+        }
+      }
+    }
+
+    function drawObstacle25D(ctx, ob, time) {
+      ctx.save();
+      ctx.translate(ob.x, ob.y);
+
+      // Ground contact shadow
+      ctx.fillStyle = 'rgba(4, 16, 19, 0.52)';
+      ctx.beginPath();
+      ctx.ellipse(3, 8, ob.radius * 1.12, ob.radius * 0.56, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      if (ob.type === 'pillar') {
+        // Broken Ancient Stone Pillar
+        const r = ob.radius;
+        const h = r * 2.3;
+        const bodyGrad = ctx.createLinearGradient(-r, 0, r, 0);
+        bodyGrad.addColorStop(0, '#334155');
+        bodyGrad.addColorStop(0.45, '#64748b');
+        bodyGrad.addColorStop(1, '#1e293b');
+
+        ctx.fillStyle = bodyGrad;
+        ctx.strokeStyle = '#0f172a';
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.roundRect(-r * 0.85, -h, r * 1.7, h + 4, 6);
+        ctx.fill();
+        ctx.stroke();
+
+        // Pedestal base
+        ctx.fillStyle = '#475569';
+        ctx.beginPath();
+        ctx.ellipse(0, 2, r, r * 0.48, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // Cracked top cap
+        ctx.fillStyle = '#94a3b8';
+        ctx.beginPath();
+        ctx.ellipse(0, -h, r * 0.86, r * 0.4, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      } else if (ob.type === 'statue') {
+        // Guardian Knight Statue
+        const r = ob.radius;
+        ctx.fillStyle = '#334155';
+        ctx.strokeStyle = '#0f172a';
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.ellipse(0, 2, r * 1.05, r * 0.5, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // Torso & shoulders
+        ctx.fillStyle = '#64748b';
+        ctx.beginPath();
+        ctx.roundRect(-r * 0.65, -r * 1.95, r * 1.3, r * 1.8, 8);
+        ctx.fill();
+        ctx.stroke();
+
+        // Helmeted head
+        ctx.fillStyle = '#94a3b8';
+        ctx.beginPath();
+        ctx.arc(0, -r * 2.25, r * 0.46, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // Glowing emerald visor
+        ctx.fillStyle = '#34d399';
+        ctx.fillRect(-r * 0.24, -r * 2.32, r * 0.48, 3);
+
+        // Stone greatsword planted in front
+        ctx.fillStyle = '#cbd5e1';
+        ctx.fillRect(-2.5, -r * 1.7, 5, r * 1.65);
+        ctx.fillRect(-9, -r * 1.45, 18, 4);
+      } else if (ob.type === 'obelisk') {
+        // Glowing Rune Obelisk
+        const r = ob.radius;
+        const h = r * 2.7;
+        ctx.fillStyle = '#1e293b';
+        ctx.strokeStyle = '#090d16';
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.moveTo(-r * 0.78, 3);
+        ctx.lineTo(-r * 0.48, -h * 0.82);
+        ctx.lineTo(0, -h);
+        ctx.lineTo(r * 0.48, -h * 0.82);
+        ctx.lineTo(r * 0.78, 3);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // Pulsing cyan rune core
+        const glow = 0.65 + Math.sin(time * 3.5 + ob.phase) * 0.35;
+        ctx.save();
+        ctx.shadowColor = '#2dd4bf';
+        ctx.shadowBlur = 12;
+        ctx.fillStyle = `rgba(94, 234, 212, ${glow})`;
+        ctx.beginPath();
+        ctx.moveTo(0, -h * 0.68);
+        ctx.lineTo(5, -h * 0.46);
+        ctx.lineTo(0, -h * 0.24);
+        ctx.lineTo(-5, -h * 0.46);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      } else if (ob.type === 'crystal') {
+        // Luminous Arcane Crystal Cluster
+        const r = ob.radius;
+        const shards = [
+          { dx: -r * 0.42, h: r * 1.45, w: r * 0.36, tilt: -0.22 },
+          { dx: r * 0.38, h: r * 1.35, w: r * 0.34, tilt: 0.25 },
+          { dx: 0, h: r * 2.05, w: r * 0.46, tilt: 0.02 }
+        ];
+        ctx.save();
+        ctx.shadowColor = '#38bdf8';
+        ctx.shadowBlur = 14;
+        for (let s = 0; s < shards.length; s++) {
+          const sh = shards[s];
+          ctx.save();
+          ctx.translate(sh.dx, 2);
+          ctx.rotate(sh.tilt);
+          const cg = ctx.createLinearGradient(0, -sh.h, 0, 0);
+          cg.addColorStop(0, '#e0f2fe');
+          cg.addColorStop(0.5, '#38bdf8');
+          cg.addColorStop(1, '#0369a1');
+          ctx.fillStyle = cg;
+          ctx.strokeStyle = '#082f49';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(0, -sh.h);
+          ctx.lineTo(sh.w, -sh.h * 0.32);
+          ctx.lineTo(sh.w * 0.75, 0);
+          ctx.lineTo(-sh.w * 0.75, 0);
+          ctx.lineTo(-sh.w, -sh.h * 0.32);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+          ctx.restore();
+        }
+        ctx.restore();
+      } else {
+        // Ancient Brazier Altar
+        const r = ob.radius;
+        ctx.fillStyle = '#334155';
+        ctx.strokeStyle = '#0f172a';
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.ellipse(0, 2, r, r * 0.56, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#475569';
+        ctx.beginPath();
+        ctx.ellipse(0, -8, r * 0.78, r * 0.44, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // Hovering emerald flame orb above altar
+        const bob = Math.sin(time * 4 + ob.phase) * 3;
+        ctx.save();
+        ctx.shadowColor = '#f59e0b';
+        ctx.shadowBlur = 14;
+        ctx.fillStyle = '#fbbf24';
+        ctx.beginPath();
+        ctx.arc(0, -16 + bob, 6.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      ctx.restore();
+    }
+
+    // =========================================================================
+    // 5. CUSTOM 2.5D SPRITE & CRESCENT BLADE RENDERERS
+    // =========================================================================
+    const BLADE_PALETTES = {
+      emerald: {
+        outerGlow: '#10b981',
+        rimDark: '#052e16',
+        bodyStart: '#15803d',
+        bodyMid: '#22c55e',
+        bodyEnd: '#86efac',
+        edgeHighlight: '#dcfce7'
+      },
+      lime: {
+        outerGlow: '#84cc16',
+        rimDark: '#1a2e05',
+        bodyStart: '#4d7c0f',
+        bodyMid: '#84cc16',
+        bodyEnd: '#d9f99d',
+        edgeHighlight: '#f7fee7'
+      },
+      gold: {
+        outerGlow: '#f59e0b',
+        rimDark: '#451a03',
+        bodyStart: '#d97706',
+        bodyMid: '#facc15',
+        bodyEnd: '#fef08a',
+        edgeHighlight: '#ffffff'
+      },
+      violet: {
+        outerGlow: '#a855f7',
+        rimDark: '#2e1065',
+        bodyStart: '#7e22ce',
+        bodyMid: '#c084fc',
+        bodyEnd: '#f3e8ff',
+        edgeHighlight: '#ffffff'
+      },
+      crimson: {
+        outerGlow: '#ef4444',
+        rimDark: '#450a0a',
+        bodyStart: '#991b1b',
+        bodyMid: '#ef4444',
+        bodyEnd: '#fca5a5',
+        edgeHighlight: '#fee2e2'
+      }
+    };
+
+    function drawCrescentBlade(ctx, x, y, angle, scale = 1, paletteName = 'emerald', time = 0) {
+      const pal = BLADE_PALETTES[paletteName] || BLADE_PALETTES.emerald;
       ctx.save();
       ctx.translate(x, y);
       ctx.rotate(angle);
-      ctx.scale(scale * pulse, scale * pulse);
+      ctx.scale(scale, scale);
 
       ctx.shadowColor = pal.outerGlow;
-      ctx.shadowBlur = 15;
+      ctx.shadowBlur = 11 + Math.sin(time * 8) * 2;
 
-      const outerR = 21;
-      const innerR = 14.5;
-      const startA = -Math.PI * 0.62;
-      const endA = Math.PI * 0.62;
-
-      const grad = ctx.createLinearGradient(-14, -18, 16, 18);
+      const grad = ctx.createLinearGradient(-22, -16, 22, 16);
       grad.addColorStop(0, pal.bodyStart);
-      grad.addColorStop(0.5, pal.bodyMid);
+      grad.addColorStop(0.55, pal.bodyMid);
       grad.addColorStop(1, pal.bodyEnd);
 
-      ctx.fillStyle = grad;
       ctx.beginPath();
-      ctx.arc(4, 0, outerR, startA, endA, false);
-      ctx.quadraticCurveTo(
-        Math.cos(endA) * innerR + 9,
-        Math.sin(endA) * innerR * 0.85,
-        Math.cos(endA) * innerR - 2,
-        Math.sin(endA) * innerR
-      );
-      ctx.arc(-2, 0, innerR, endA, startA, true);
+      ctx.moveTo(22, 0);
+      ctx.bezierCurveTo(16, -18, -10, -21, -21, -9);
+      ctx.bezierCurveTo(-11, -11, 2, -6, 4, 0);
+      ctx.bezierCurveTo(2, 6, -11, 11, -21, 9);
+      ctx.bezierCurveTo(-10, 21, 16, 18, 22, 0);
       ctx.closePath();
+
+      ctx.fillStyle = grad;
       ctx.fill();
 
-      ctx.shadowBlur = 4;
-      ctx.strokeStyle = pal.rim;
+      ctx.shadowBlur = 0;
       ctx.lineWidth = 1.6;
-      ctx.beginPath();
-      ctx.arc(4, 0, outerR - 1, startA + 0.1, endA - 0.1, false);
+      ctx.strokeStyle = pal.rimDark;
       ctx.stroke();
 
-      ctx.strokeStyle = pal.coreHighlight;
-      ctx.lineWidth = 1.2;
       ctx.beginPath();
-      ctx.arc(1.5, 0, (outerR + innerR) * 0.5, startA + 0.35, endA - 0.35, false);
+      ctx.moveTo(19, 0);
+      ctx.bezierCurveTo(13, -14, -6, -16, -16, -8);
+      ctx.strokeStyle = pal.edgeHighlight;
+      ctx.lineWidth = 1.25;
       ctx.stroke();
 
       ctx.restore();
     }
 
     function drawEnergyOrb(ctx, orb, time) {
-      const bob = Math.sin(time * 4.2 + orb.phase) * 3.5;
-      const r = orb.radius;
+      const pulse = 1 + Math.sin(time * 4.5 + orb.phase) * 0.06;
+      const r = orb.radius * pulse;
 
       ctx.save();
-      ctx.translate(orb.x, orb.y + bob);
+      ctx.translate(orb.x, orb.y);
 
-      ctx.fillStyle = 'rgba(6, 20, 23, 0.36)';
+      ctx.fillStyle = 'rgba(5, 19, 22, 0.34)';
       ctx.beginPath();
-      ctx.ellipse(0, r * 0.95 - bob * 0.5, r * 0.75, r * 0.28, 0, 0, Math.PI * 2);
+      ctx.ellipse(0, r + 5, r * 0.85, r * 0.32, 0, 0, Math.PI * 2);
       ctx.fill();
 
-      const halo = ctx.createRadialGradient(0, 0, r * 0.2, 0, 0, r * 1.55);
-      halo.addColorStop(0, orb.isSuper ? 'rgba(250, 204, 21, 0.35)' : 'rgba(134, 239, 172, 0.30)');
-      halo.addColorStop(1, 'rgba(134, 239, 172, 0)');
-      ctx.fillStyle = halo;
-      ctx.beginPath();
-      ctx.arc(0, 0, r * 1.55, 0, Math.PI * 2);
-      ctx.fill();
-
-      const bubbleGrad = ctx.createRadialGradient(-r * 0.32, -r * 0.35, r * 0.1, 0, 0, r);
+      const sphereGrad = ctx.createRadialGradient(-r * 0.3, -r * 0.35, r * 0.1, 0, 0, r);
       if (orb.isSuper) {
-        bubbleGrad.addColorStop(0, 'rgba(254, 249, 195, 0.85)');
-        bubbleGrad.addColorStop(0.55, 'rgba(250, 204, 21, 0.35)');
-        bubbleGrad.addColorStop(1, 'rgba(202, 138, 4, 0.62)');
+        sphereGrad.addColorStop(0, 'rgba(254, 249, 195, 0.92)');
+        sphereGrad.addColorStop(0.45, 'rgba(250, 204, 21, 0.45)');
+        sphereGrad.addColorStop(0.85, 'rgba(52, 211, 153, 0.34)');
+        sphereGrad.addColorStop(1, 'rgba(167, 243, 208, 0.12)');
       } else {
-        bubbleGrad.addColorStop(0, 'rgba(236, 253, 245, 0.78)');
-        bubbleGrad.addColorStop(0.55, 'rgba(110, 231, 183, 0.28)');
-        bubbleGrad.addColorStop(1, 'rgba(16, 185, 129, 0.55)');
+        sphereGrad.addColorStop(0, 'rgba(236, 253, 245, 0.85)');
+        sphereGrad.addColorStop(0.45, 'rgba(163, 230, 53, 0.34)');
+        sphereGrad.addColorStop(0.85, 'rgba(16, 185, 129, 0.28)');
+        sphereGrad.addColorStop(1, 'rgba(110, 231, 183, 0.08)');
       }
-      ctx.fillStyle = bubbleGrad;
+
+      ctx.shadowColor = orb.isSuper ? '#fde047' : '#6ee7b7';
+      ctx.shadowBlur = orb.isSuper ? 16 : 11;
+
+      ctx.fillStyle = sphereGrad;
       ctx.beginPath();
       ctx.arc(0, 0, r, 0, Math.PI * 2);
       ctx.fill();
 
-      ctx.strokeStyle = orb.isSuper ? 'rgba(254, 240, 138, 0.85)' : 'rgba(209, 250, 229, 0.75)';
-      ctx.lineWidth = 1.5;
+      ctx.shadowBlur = 0;
+      ctx.lineWidth = 1.4;
+      ctx.strokeStyle = orb.isSuper ? 'rgba(254, 240, 138, 0.85)' : 'rgba(167, 243, 208, 0.72)';
       ctx.stroke();
 
       drawCrescentBlade(
         ctx,
         0,
-        0,
-        Math.sin(time * 2.5 + orb.phase) * 0.35 - 0.3,
-        r * 0.024,
+        Math.sin(time * 3 + orb.phase) * 1.5,
+        -0.4 + Math.sin(time * 2.2 + orb.phase) * 0.22,
+        orb.isSuper ? 0.56 : 0.46,
         orb.isSuper ? 'gold' : 'emerald',
         time
       );
 
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.65)';
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.75)';
       ctx.beginPath();
-      ctx.ellipse(-r * 0.36, -r * 0.38, r * 0.24, r * 0.12, -Math.PI * 0.25, 0, Math.PI * 2);
+      ctx.ellipse(-r * 0.34, -r * 0.36, r * 0.24, r * 0.13, -0.6, 0, Math.PI * 2);
       ctx.fill();
 
       ctx.restore();
@@ -890,223 +1280,239 @@
 
     function drawPlayerHero(ctx, player, time) {
       const moving = Math.hypot(player.vx, player.vy) > 12;
-      const walkBob = moving ? Math.abs(Math.sin(time * 13)) * 4.5 : Math.sin(time * 3) * 1.5;
-      const lean = Math.max(-0.16, Math.min(0.16, player.vx * 0.0007));
+      const walkCycle = moving ? Math.sin(time * 14) : 0;
+      const bob = moving ? Math.abs(Math.cos(time * 14)) * 2.5 : Math.sin(time * 3) * 1;
+      const flashAlpha = player.invulnTimer > 0 && Math.floor(player.invulnTimer * 18) % 2 === 0 ? 0.45 : 1;
 
       ctx.save();
       ctx.translate(player.x, player.y);
+      ctx.globalAlpha = flashAlpha;
 
-      // Grounded shadow
       ctx.fillStyle = 'rgba(5, 18, 21, 0.48)';
       ctx.beginPath();
-      ctx.ellipse(0, 14, 20, 8.5, 0, 0, Math.PI * 2);
+      ctx.ellipse(0, 21, 20, 8, 0, 0, Math.PI * 2);
       ctx.fill();
 
-      // Subtle orbit track ring
-      ctx.strokeStyle = 'rgba(110, 231, 183, 0.15)';
-      ctx.lineWidth = 1.2;
-      ctx.setLineDash([6, 8]);
-      ctx.beginPath();
-      ctx.ellipse(0, 6, player.orbitRadius, player.orbitRadius * 0.86, 0, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.setLineDash([]);
-
-      // Subtle armor aura ring if player leveled up armor
-      if (player.level > 1) {
-        ctx.strokeStyle = 'rgba(56, 189, 248, 0.22)';
-        ctx.lineWidth = 1.4;
-        ctx.beginPath();
-        ctx.ellipse(0, 12, 24, 10.5, 0, 0, Math.PI * 2);
-        ctx.stroke();
-      }
-
-      ctx.translate(0, -walkBob);
-      ctx.rotate(lean);
-
-      const flash = player.invulnTimer > 0 && Math.floor(time * 24) % 2 === 0;
-
-      // Flowing dark cloak
-      ctx.fillStyle = flash ? '#ffffff' : '#18181b';
-      ctx.strokeStyle = flash ? '#fef08a' : '#3f3f46';
+      ctx.strokeStyle = 'rgba(110, 231, 183, 0.28)';
       ctx.lineWidth = 1.5;
       ctx.beginPath();
-      ctx.moveTo(-13, -6);
-      ctx.quadraticCurveTo(-18, 12, -12, 18);
-      ctx.lineTo(12, 18);
-      ctx.quadraticCurveTo(18, 12, 13, -6);
+      ctx.ellipse(0, 21, 24, 9.5, 0, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.save();
+      ctx.scale(player.facing, 1);
+      ctx.translate(0, -bob);
+
+      // Dark flowing cloak
+      const cloakSway = Math.sin(time * 6) * 2 + (moving ? -4 : 0);
+      ctx.fillStyle = '#18181b';
+      ctx.strokeStyle = '#09090b';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(-6, -12);
+      ctx.lineTo(-16 + cloakSway, 18);
+      ctx.quadraticCurveTo(-4, 21, 6, 17);
+      ctx.lineTo(5, -10);
       ctx.closePath();
       ctx.fill();
       ctx.stroke();
 
-      // Armored torso
-      ctx.fillStyle = flash ? '#ffffff' : '#27272a';
+      // Boots / Legs
+      ctx.fillStyle = '#27272a';
+      ctx.fillRect(-6 + walkCycle * 3, 7, 5, 13);
+      ctx.fillRect(1 - walkCycle * 3, 7, 5, 13);
+
+      // Armored tunic
+      ctx.fillStyle = '#292524';
       ctx.beginPath();
-      ctx.roundRect(-10, -7, 20, 16, 6);
+      ctx.roundRect(-8, -11, 16, 20, 4);
       ctx.fill();
+      ctx.stroke();
 
-      // Crimson/gold belt
-      ctx.fillStyle = flash ? '#fde047' : '#991b1b';
-      ctx.fillRect(-9, 4, 18, 3);
-
-      // Sword
-      ctx.save();
-      const swordAngle = player.facing >= 0 ? 0.52 : -0.52;
-      ctx.translate(player.facing >= 0 ? 11 : -11, 2);
-      ctx.rotate(swordAngle);
-      ctx.fillStyle = '#e2e8f0';
+      // Fur mantle
+      ctx.fillStyle = '#3f3f46';
       ctx.beginPath();
-      ctx.moveTo(-2, 0);
-      ctx.lineTo(2, 0);
-      ctx.lineTo(1.2, -24);
-      ctx.lineTo(0, -28);
-      ctx.lineTo(-1.2, -24);
+      ctx.ellipse(0, -11, 11, 5, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // Sword hilt & blade
+      ctx.save();
+      ctx.translate(5, 2);
+      ctx.rotate(-0.35 + walkCycle * 0.08);
+      ctx.fillStyle = '#e4e4e7';
+      ctx.fillRect(-13, -1.5, 14, 3);
+      ctx.fillStyle = '#a1a1aa';
+      ctx.fillRect(1, -4, 2.5, 8);
+      ctx.fillStyle = '#cbd5e1';
+      ctx.beginPath();
+      ctx.moveTo(3.5, -1.6);
+      ctx.lineTo(22, 0);
+      ctx.lineTo(3.5, 1.6);
       ctx.closePath();
       ctx.fill();
-      ctx.fillStyle = '#eab308';
-      ctx.fillRect(-5, -1, 10, 2.6);
-      ctx.fillStyle = '#451a03';
-      ctx.fillRect(-1.5, 1.5, 3, 6);
       ctx.restore();
 
-      // Head & dark hair
-      ctx.fillStyle = flash ? '#ffffff' : '#f1c29b';
+      // Head & wavy dark hair
+      ctx.fillStyle = '#fed7aa';
       ctx.beginPath();
-      ctx.arc(0, -14, 8.5, 0, Math.PI * 2);
+      ctx.arc(1, -20, 7.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = '#18181b';
+      ctx.beginPath();
+      ctx.arc(0, -21, 8.4, Math.PI * 0.85, Math.PI * 2.15);
+      ctx.lineTo(7, -14);
+      ctx.lineTo(3, -18);
+      ctx.lineTo(-4, -14);
+      ctx.lineTo(-8, -15);
+      ctx.closePath();
       ctx.fill();
 
-      ctx.fillStyle = flash ? '#ffffff' : '#09090b';
-      ctx.beginPath();
-      ctx.arc(0, -15.5, 9, Math.PI * 0.92, Math.PI * 2.08);
-      ctx.quadraticCurveTo(8, -10, 6, -7);
-      ctx.lineTo(-6, -7);
-      ctx.quadraticCurveTo(-8, -10, -9, -15.5);
-      ctx.fill();
+      // Eyes & beard
+      ctx.fillStyle = '#09090b';
+      ctx.fillRect(3.5, -21, 1.8, 2);
+      ctx.fillStyle = 'rgba(24, 24, 27, 0.72)';
+      ctx.fillRect(1.5, -16, 5.5, 2.2);
 
-      const eyeOffsetX = player.facing >= 0 ? 2.4 : -2.4;
-      ctx.fillStyle = '#111827';
-      ctx.beginPath();
-      ctx.arc(eyeOffsetX - 2.2, -13.5, 1.35, 0, Math.PI * 2);
-      ctx.arc(eyeOffsetX + 2.2, -13.5, 1.35, 0, Math.PI * 2);
-      ctx.fill();
-
+      ctx.restore();
       ctx.restore();
     }
 
     function drawEnemyCharacter(ctx, enemy, time) {
-      const bob = Math.abs(Math.sin(time * 9 + enemy.phase)) * 3.5;
-      const isFlashing = enemy.hitFlash > 0;
+      const bob = Math.sin(time * 5 + enemy.phase) * 2;
+      const facing = enemy.vx >= 0 ? 1 : -1;
 
       ctx.save();
       ctx.translate(enemy.x, enemy.y);
 
-      const shadowScale = enemy.kind === 'demoness' ? 1.25 : enemy.kind === 'monk' ? 1.1 : 0.85;
-      ctx.fillStyle = 'rgba(6, 16, 20, 0.45)';
-      ctx.beginPath();
-      ctx.ellipse(0, 13 * shadowScale, 18 * shadowScale, 7.5 * shadowScale, 0, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Frost slow indicator ring
+      // Slow frost aura ring if chilled by Frost Nova / Lightning
       if (enemy.slowTimer > 0) {
-        ctx.strokeStyle = 'rgba(125, 211, 252, 0.78)';
+        ctx.strokeStyle = 'rgba(125, 211, 252, 0.7)';
         ctx.lineWidth = 2;
         ctx.beginPath();
-        ctx.ellipse(0, 11, 22, 9.5, 0, 0, Math.PI * 2);
+        ctx.ellipse(0, 19, enemy.radius + 7, 9, 0, 0, Math.PI * 2);
         ctx.stroke();
       }
 
+      ctx.fillStyle = 'rgba(5, 18, 21, 0.45)';
+      ctx.beginPath();
+      ctx.ellipse(0, 19, enemy.radius * 0.9, 7.5, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.save();
+      ctx.scale(facing, 1);
       ctx.translate(0, -bob);
 
       if (enemy.kind === 'demoness') {
-        ctx.fillStyle = isFlashing ? '#ffffff' : '#4c1d95';
+        ctx.fillStyle = enemy.hitFlash > 0 ? '#ffffff' : '#881337';
+        ctx.strokeStyle = '#1f0913';
+        ctx.lineWidth = 1.5;
         ctx.beginPath();
-        ctx.moveTo(-8, -8);
-        ctx.quadraticCurveTo(-26, -20, -24, -2);
-        ctx.quadraticCurveTo(-15, 2, -8, 2);
-        ctx.moveTo(8, -8);
-        ctx.quadraticCurveTo(26, -20, 24, -2);
-        ctx.quadraticCurveTo(15, 2, 8, 2);
+        ctx.moveTo(-4, -8);
+        ctx.lineTo(-20, -18 + Math.sin(time * 10) * 3);
+        ctx.lineTo(-14, -2);
+        ctx.closePath();
         ctx.fill();
-
-        ctx.fillStyle = isFlashing ? '#ffffff' : '#581c87';
-        ctx.beginPath();
-        ctx.roundRect(-9, -7, 18, 16, 5);
-        ctx.fill();
-
-        ctx.fillStyle = isFlashing ? '#fde047' : '#dc2626';
-        ctx.fillRect(-8, 3, 16, 3);
-
-        ctx.fillStyle = isFlashing ? '#ffffff' : '#fde2d2';
-        ctx.beginPath();
-        ctx.arc(0, -14, 8.5, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.strokeStyle = isFlashing ? '#ffffff' : '#b91c1c';
-        ctx.lineWidth = 3;
-        ctx.lineCap = 'round';
-        ctx.beginPath();
-        ctx.moveTo(-6, -19);
-        ctx.quadraticCurveTo(-14, -29, -8, -32);
-        ctx.moveTo(6, -19);
-        ctx.quadraticCurveTo(14, -29, 8, -32);
         ctx.stroke();
 
-        ctx.fillStyle = isFlashing ? '#ffffff' : '#1e1b4b';
         ctx.beginPath();
-        ctx.arc(0, -15.5, 8.8, Math.PI * 0.9, Math.PI * 1.55);
-        ctx.lineTo(-7, -7);
+        ctx.moveTo(4, -8);
+        ctx.lineTo(20, -18 + Math.sin(time * 10) * 3);
+        ctx.lineTo(14, -2);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = enemy.hitFlash > 0 ? '#ffffff' : '#3b0764';
+        ctx.beginPath();
+        ctx.roundRect(-7, -9, 14, 19, 5);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = enemy.hitFlash > 0 ? '#ffffff' : '#fce7f3';
+        ctx.beginPath();
+        ctx.arc(0, -19, 8.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#1e1b4b';
+        ctx.beginPath();
+        ctx.arc(-2, -20, 9.2, Math.PI, Math.PI * 2);
+        ctx.lineTo(9, -12);
+        ctx.lineTo(5, -18);
+        ctx.lineTo(-9, -12);
         ctx.closePath();
         ctx.fill();
 
-        ctx.fillStyle = isFlashing ? '#ffffff' : '#f8fafc';
+        ctx.fillStyle = '#f8fafc';
+        ctx.fillRect(1, -27, 4, 8);
+
+        ctx.fillStyle = '#dc2626';
         ctx.beginPath();
-        ctx.arc(0, -15.5, 8.8, Math.PI * 1.55, Math.PI * 2.1);
-        ctx.lineTo(7, -7);
+        ctx.moveTo(-5, -26);
+        ctx.lineTo(-11, -34);
+        ctx.lineTo(-2, -28);
+        ctx.closePath();
+        ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(5, -26);
+        ctx.lineTo(11, -34);
+        ctx.lineTo(2, -28);
         ctx.closePath();
         ctx.fill();
 
-        ctx.fillStyle = '#ef4444';
-        ctx.beginPath();
-        ctx.arc(-2.6, -13.5, 1.5, 0, Math.PI * 2);
-        ctx.arc(2.6, -13.5, 1.5, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.fillStyle = '#e11d48';
+        ctx.fillRect(2, -20, 2.2, 2.2);
       } else if (enemy.kind === 'monk') {
-        ctx.fillStyle = isFlashing ? '#ffffff' : '#e2e8f0';
+        ctx.fillStyle = enemy.hitFlash > 0 ? '#ffffff' : '#f5f5f4';
+        ctx.strokeStyle = '#1c1917';
+        ctx.lineWidth = 1.5;
         ctx.beginPath();
-        ctx.roundRect(-9, -6, 18, 15, 5);
+        ctx.roundRect(-7, -8, 14, 18, 4);
         ctx.fill();
+        ctx.stroke();
 
-        ctx.fillStyle = isFlashing ? '#fde047' : '#eab308';
-        ctx.fillRect(-8, 3, 16, 3);
-
-        ctx.fillStyle = isFlashing ? '#ffffff' : '#f5cba7';
+        ctx.fillStyle = enemy.hitFlash > 0 ? '#ffffff' : '#fed7aa';
         ctx.beginPath();
-        ctx.arc(0, -13.5, 8.5, 0, Math.PI * 2);
+        ctx.arc(0, -18, 8.5, 0, Math.PI * 2);
         ctx.fill();
+        ctx.stroke();
 
-        ctx.fillStyle = '#0f172a';
-        ctx.fillRect(-6, -15, 5, 3);
-        ctx.fillRect(1, -15, 5, 3);
-        ctx.fillRect(-1, -14.2, 2, 1.2);
+        ctx.fillStyle = '#09090b';
+        ctx.fillRect(-5, -21, 11, 4);
+        ctx.fillStyle = 'rgba(255,255,255,0.45)';
+        ctx.fillRect(-3, -20, 3, 1.5);
+        ctx.fillRect(2, -20, 3, 1.5);
       } else {
-        ctx.fillStyle = isFlashing ? '#ffffff' : (enemy.slowTimer > 0 ? '#0369a1' : '#1e293b');
+        ctx.fillStyle = enemy.hitFlash > 0 ? '#ffffff' : '#0f766e';
+        ctx.strokeStyle = '#042f2e';
+        ctx.lineWidth = 1.5;
         ctx.beginPath();
-        ctx.arc(0, -4, 10, 0, Math.PI * 2);
+        ctx.roundRect(-7, -9, 14, 18, 5);
         ctx.fill();
+        ctx.stroke();
 
-        ctx.fillStyle = isFlashing ? '#fde047' : '#f43f5e';
+        ctx.fillStyle = enemy.hitFlash > 0 ? '#ffffff' : '#99f6e4';
         ctx.beginPath();
-        ctx.arc(-3.2, -5.5, 2, 0, Math.PI * 2);
-        ctx.arc(3.2, -5.5, 2, 0, Math.PI * 2);
+        ctx.arc(0, -18, 7.5, 0, Math.PI * 2);
         ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#f43f5e';
+        ctx.fillRect(2, -19, 2.4, 2.2);
       }
 
+      ctx.restore();
+
       if (enemy.hp < enemy.maxHp) {
-        const barW = enemy.kind === 'demoness' ? 38 : 26;
+        const bw = enemy.kind === 'demoness' ? 38 : 28;
         const pct = Math.max(0, enemy.hp / enemy.maxHp);
-        ctx.fillStyle = 'rgba(15, 23, 42, 0.78)';
-        ctx.fillRect(-barW / 2, -38, barW, 4.5);
-        ctx.fillStyle = enemy.kind === 'demoness' ? '#c084fc' : '#fb7185';
-        ctx.fillRect(-barW / 2 + 0.5, -37.5, (barW - 1) * pct, 3.5);
+        ctx.fillStyle = 'rgba(9, 24, 27, 0.82)';
+        ctx.fillRect(-bw * 0.5, -36, bw, 4.5);
+        ctx.fillStyle = enemy.kind === 'demoness' ? '#f43f5e' : '#fbbf24';
+        ctx.fillRect(-bw * 0.5 + 0.5, -35.5, (bw - 1) * pct, 3.5);
       }
 
       ctx.restore();
@@ -1119,8 +1525,11 @@
       const canvas = document.getElementById('game-canvas');
       const ctx = canvas.getContext('2d');
       const frameEl = document.getElementById('game-frame');
+      const radarCanvas = document.getElementById('radar-canvas');
+      const radarCtx = radarCanvas.getContext('2d');
 
       // HUD elements
+      const pauseBtnEl = document.getElementById('pause-btn');
       const hpBarEl = document.getElementById('hp-bar');
       const hpTextEl = document.getElementById('hp-text');
       const xpBarEl = document.getElementById('xp-bar');
@@ -1139,6 +1548,13 @@
 
       // Overlays
       const startOverlayEl = document.getElementById('start-overlay');
+      const pauseOverlayEl = document.getElementById('pause-overlay');
+      const pauseLevelStatEl = document.getElementById('pause-level-stat');
+      const pauseKillsStatEl = document.getElementById('pause-kills-stat');
+      const pauseTimeStatEl = document.getElementById('pause-time-stat');
+      const resumeBtnEl = document.getElementById('resume-btn');
+      const quitBtnEl = document.getElementById('quit-btn');
+
       const levelUpOverlayEl = document.getElementById('levelup-overlay');
       const modalNewLevelEl = document.getElementById('modal-new-level');
       const skillDraftSubtitleEl = document.getElementById('skill-draft-subtitle');
@@ -1155,10 +1571,6 @@
       const sound = new SoundEngine();
       const terrainCanvas = createArenaTerrainCanvas();
       let terrainPattern = null;
-
-      const WORLD_W = 1040;
-      const WORLD_H = 1360;
-      const ARENA_MARGIN = 56;
 
       let viewW = 480;
       let viewH = 800;
@@ -1185,6 +1597,44 @@
       let lastTimestamp = 0;
       let elapsedTime = 0;
       let hasMovedHintDismissed = false;
+      const chunkCache = new Map();
+
+      function getObstaclesAround(worldX, worldY, radiusRange = 950) {
+        const minCx = Math.floor((worldX - radiusRange) / OBSTACLE_CHUNK_SIZE);
+        const maxCx = Math.floor((worldX + radiusRange) / OBSTACLE_CHUNK_SIZE);
+        const minCy = Math.floor((worldY - radiusRange) / OBSTACLE_CHUNK_SIZE);
+        const maxCy = Math.floor((worldY + radiusRange) / OBSTACLE_CHUNK_SIZE);
+        const result = [];
+
+        for (let cx = minCx; cx <= maxCx; cx++) {
+          for (let cy = minCy; cy <= maxCy; cy++) {
+            const key = `${cx},${cy}`;
+            let list = chunkCache.get(key);
+            if (!list) {
+              list = generateChunkObstacles(cx, cy);
+              chunkCache.set(key, list);
+              if (chunkCache.size > 140) {
+                const firstKey = chunkCache.keys().next().value;
+                chunkCache.delete(firstKey);
+              }
+            }
+            for (let i = 0; i < list.length; i++) {
+              result.push(list[i]);
+            }
+          }
+        }
+        return result;
+      }
+
+      function isPositionBlockedByObstacle(x, y, clearance = 28) {
+        const obs = getObstaclesAround(x, y, OBSTACLE_CHUNK_SIZE);
+        for (let i = 0; i < obs.length; i++) {
+          if (Math.hypot(x - obs[i].x, y - obs[i].y) < obs[i].radius + clearance) {
+            return true;
+          }
+        }
+        return false;
+      }
 
       const keys = new Set();
       const pointer = {
@@ -1204,7 +1654,6 @@
       }
 
       function computeDamageReduction(armor) {
-        // Diminishing-returns armor formula: Armor / (Armor + 100)
         return armor / (armor + 100);
       }
 
@@ -1214,6 +1663,7 @@
           diffKey: diff.id,
           diff,
           started: true,
+          pausedByPlayer: false,
           pausedForLevelUp: false,
           gameOver: false,
           survivalTime: 0,
@@ -1228,23 +1678,23 @@
           shakeTimer: 0,
           shakeMagnitude: 0,
           orbSpawnTimer: 0,
-          enemySpawnTimer: 0.5,
-          bossSpawnTimer: diff.eliteInterval * 0.65,
+          enemySpawnTimer: 0.35,
+          bossSpawnTimer: diff.eliteInterval * 0.55,
           camera: {
-            x: WORLD_W * 0.5,
-            y: WORLD_H * 0.56
+            x: 0,
+            y: 0
           },
           player: {
-            x: WORLD_W * 0.5,
-            y: WORLD_H * 0.58,
+            x: 0,
+            y: 0,
             vx: 0,
             vy: 0,
-            speed: 255,
+            speed: 260,
             radius: 18,
             facing: 1,
             hp: 100,
             maxHp: 100,
-            armor: 10, // Base armor (scales +10% every level up!)
+            armor: 10,
             invulnTimer: 0,
             bladeCount: 6,
             maxVisualBlades: 18,
@@ -1255,7 +1705,6 @@
             bladeDamage: 24,
             globalDamageMult: 1.0,
             level: 1,
-            // Active & passive roguelike skill levels
             skills: {
               vampiric: 0,
               homingArrows: 0,
@@ -1265,7 +1714,6 @@
               frostNova: 0,
               critMastery: 0
             },
-            // Skill potency bonuses accumulated from card rarities
             skillBonuses: {
               vampiric: 1.0,
               homingArrows: 1.0,
@@ -1284,7 +1732,6 @@
           },
           orbs: [],
           enemies: [],
-          // Visual & combat entities for skills
           arrows: [],
           meteors: [],
           scorchZones: [],
@@ -1297,9 +1744,26 @@
       }
 
       function spawnOrb(x, y, isSuper = false) {
-        const margin = ARENA_MARGIN + 36;
-        const ox = x !== undefined ? x : margin + Math.random() * (WORLD_W - margin * 2);
-        const oy = y !== undefined ? y : margin + Math.random() * (WORLD_H - margin * 2);
+        let ox = x;
+        let oy = y;
+        if (ox === undefined || oy === undefined) {
+          const p = state.player;
+          for (let attempt = 0; attempt < 10; attempt++) {
+            const angle = Math.random() * Math.PI * 2;
+            const dist = 110 + Math.random() * 540;
+            const cx = p.x + Math.cos(angle) * dist;
+            const cy = p.y + Math.sin(angle) * dist;
+            if (!isPositionBlockedByObstacle(cx, cy, 24)) {
+              ox = cx;
+              oy = cy;
+              break;
+            }
+          }
+          if (ox === undefined) {
+            ox = p.x + 140;
+            oy = p.y - 90;
+          }
+        }
         state.orbs.push({
           x: ox,
           y: oy,
@@ -1311,14 +1775,19 @@
 
       function spawnEnemy(kind = null) {
         const diff = state.diff;
-        const margin = ARENA_MARGIN + 32;
-        let sx = WORLD_W * 0.5;
-        let sy = WORLD_H * 0.2;
+        const p = state.player;
+        const spawnRingMin = Math.max(viewW, viewH) * 0.56 + 60;
+        const spawnRingMax = spawnRingMin + 240;
 
-        for (let attempt = 0; attempt < 8; attempt++) {
-          const cx = margin + Math.random() * (WORLD_W - margin * 2);
-          const cy = margin + Math.random() * (WORLD_H - margin * 2);
-          if (Math.hypot(cx - state.player.x, cy - state.player.y) > 235) {
+        let sx = p.x + spawnRingMin;
+        let sy = p.y;
+
+        for (let attempt = 0; attempt < 10; attempt++) {
+          const a = Math.random() * Math.PI * 2;
+          const dist = spawnRingMin + Math.random() * (spawnRingMax - spawnRingMin);
+          const cx = p.x + Math.cos(a) * dist;
+          const cy = p.y + Math.sin(a) * dist;
+          if (!isPositionBlockedByObstacle(cx, cy, 30)) {
             sx = cx;
             sy = cy;
             break;
@@ -1326,8 +1795,8 @@
         }
 
         const roll = Math.random();
-        const chosen = kind || (roll < 0.22 ? 'monk' : roll < 0.58 ? 'stalker' : 'demoness');
-        const timeScale = 1 + (state.survivalTime / 60) * 0.22 + (state.level - 1) * 0.12;
+        const chosen = kind || (roll < 0.22 ? 'monk' : roll < 0.64 ? 'stalker' : 'demoness');
+        const timeScale = 1 + (state.survivalTime / 60) * 0.22 + (state.level - 1) * 0.11;
 
         if (chosen === 'demoness') {
           const hp = Math.round(125 * timeScale * diff.enemyHpMult);
@@ -1337,7 +1806,7 @@
             y: sy,
             vx: 0,
             vy: 0,
-            speed: (82 + Math.min(42, state.level * 3)) * diff.enemySpeedMult,
+            speed: (84 + Math.min(44, state.level * 3)) * diff.enemySpeedMult,
             radius: 22,
             hp,
             maxHp: hp,
@@ -1363,7 +1832,7 @@
             y: sy,
             vx: 0,
             vy: 0,
-            speed: (96 + Math.min(46, state.level * 3.5)) * diff.enemySpeedMult,
+            speed: (98 + Math.min(46, state.level * 3.5)) * diff.enemySpeedMult,
             radius: 20,
             hp,
             maxHp: hp,
@@ -1382,14 +1851,14 @@
             xpValue: 2
           });
         } else {
-          const hp = Math.round(44 * timeScale * diff.enemyHpMult);
+          const hp = Math.round(42 * timeScale * diff.enemyHpMult);
           state.enemies.push({
             kind: 'stalker',
             x: sx,
             y: sy,
             vx: 0,
             vy: 0,
-            speed: (128 + Math.min(54, state.level * 4)) * diff.enemySpeedMult,
+            speed: (130 + Math.min(54, state.level * 4)) * diff.enemySpeedMult,
             radius: 15,
             hp,
             maxHp: hp,
@@ -1753,8 +2222,8 @@
           } else {
             const a = Math.random() * Math.PI * 2;
             const r = 90 + Math.random() * 140;
-            tx = Math.max(ARENA_MARGIN + 40, Math.min(WORLD_W - ARENA_MARGIN - 40, p.x + Math.cos(a) * r));
-            ty = Math.max(ARENA_MARGIN + 40, Math.min(WORLD_H - ARENA_MARGIN - 40, p.y + Math.sin(a) * r));
+            tx = p.x + Math.cos(a) * r;
+            ty = p.y + Math.sin(a) * r;
           }
 
           state.meteors.push({
@@ -1909,38 +2378,81 @@
       function startNewGame(diffKey) {
         selectedDiffKey = diffKey || selectedDiffKey;
         sound.unlock();
+        chunkCache.clear();
         state = createInitialState(selectedDiffKey);
         hasMovedHintDismissed = false;
         hintEl.style.opacity = '1';
         startOverlayEl.classList.add('hidden');
+        pauseOverlayEl.classList.add('hidden');
         levelUpOverlayEl.classList.add('hidden');
         gameOverEl.classList.add('hidden');
 
-        // Seed initial energy orbs
+        // Seed initial energy orbs around starting clearing
         const px = state.player.x;
         const py = state.player.y;
         spawnOrb(px + 115, py - 40, false);
         spawnOrb(px - 110, py + 70, false);
         spawnOrb(px + 25, py - 150, true);
 
-        for (let i = 0; i < 11; i++) {
+        for (let i = 0; i < 16; i++) {
           spawnOrb(undefined, undefined, i % 5 === 4);
         }
 
-        // Seed initial rivals & arena minions
-        spawnEnemy('demoness');
-        spawnEnemy('monk');
-        spawnEnemy('stalker');
-        spawnEnemy('stalker');
+        // Seed dense initial enemy swarm scaled by difficulty (110%+ even on Easy!)
+        const diff = state.diff;
+        const initialCount = Math.round(10 * (diff.maxEnemiesBase / 24));
+        for (let i = 0; i < initialCount; i++) {
+          if (i === 0) spawnEnemy('demoness');
+          else if (i % 4 === 1) spawnEnemy('monk');
+          else spawnEnemy('stalker');
+        }
 
         syncHud();
         lastTimestamp = performance.now();
       }
 
+      // =========================================================================
+      // 9B. PAUSE / RESUME / QUIT TO MENU CONTROLS (Requirement 1)
+      // =========================================================================
+      function openPauseModal() {
+        if (!state || !state.started || state.gameOver || state.pausedForLevelUp) return;
+        if (state.pausedByPlayer) return;
+        state.pausedByPlayer = true;
+        pointer.active = false;
+        keys.clear();
+
+        pauseLevelStatEl.textContent = `Cấp ${state.level}`;
+        pauseKillsStatEl.textContent = `${state.kills} Hạ`;
+        pauseTimeStatEl.textContent = formatTime(state.survivalTime);
+        pauseOverlayEl.classList.remove('hidden');
+      }
+
+      function closePauseModalAndResume() {
+        if (!state) return;
+        state.pausedByPlayer = false;
+        pauseOverlayEl.classList.add('hidden');
+        lastTimestamp = performance.now();
+      }
+
+      function quitMatchToDifficultyMenu() {
+        pointer.active = false;
+        keys.clear();
+        state = null;
+        pauseOverlayEl.classList.add('hidden');
+        levelUpOverlayEl.classList.add('hidden');
+        gameOverEl.classList.add('hidden');
+        startOverlayEl.classList.remove('hidden');
+      }
+
+      pauseBtnEl.addEventListener('click', openPauseModal);
+      resumeBtnEl.addEventListener('click', closePauseModalAndResume);
+      quitBtnEl.addEventListener('click', quitMatchToDifficultyMenu);
+
       function handleGameOver(reasonText) {
         if (state.gameOver) return;
         state.gameOver = true;
         pointer.active = false;
+        pauseOverlayEl.classList.add('hidden');
         gameOverReasonEl.textContent = reasonText;
         finalDiffLabelEl.textContent = `Chế độ: ${state.diff.name}`;
         finalScoreEl.textContent = state.score.toLocaleString('vi-VN');
@@ -1967,6 +2479,18 @@
       // 10. INPUT HANDLERS
       // =========================================================================
       window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (state && state.started && !state.gameOver && !state.pausedForLevelUp) {
+            e.preventDefault();
+            if (state.pausedByPlayer) {
+              closePauseModalAndResume();
+            } else {
+              openPauseModal();
+            }
+          }
+          return;
+        }
+
         const k = e.key.toLowerCase();
         if (['w', 'a', 's', 'd', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright', ' '].includes(k)) {
           e.preventDefault();
@@ -1993,7 +2517,7 @@
       }
 
       canvas.addEventListener('pointerdown', (e) => {
-        if (!state || !state.started || state.pausedForLevelUp || state.gameOver) return;
+        if (!state || !state.started || state.pausedByPlayer || state.pausedForLevelUp || state.gameOver) return;
         sound.unlock();
         canvas.setPointerCapture(e.pointerId);
         const pos = getCanvasRelativePos(e.clientX, e.clientY);
@@ -2086,13 +2610,15 @@
       // 11. SIMULATION UPDATE LOOP
       // =========================================================================
       function update(dt) {
+        if (state && state.pausedByPlayer) return;
         elapsedTime += dt;
         if (!state || !state.started || state.pausedForLevelUp || state.gameOver) return;
 
         state.survivalTime += dt;
         const p = state.player;
+        const nearbyObstacles = getObstaclesAround(p.x, p.y, 1100);
 
-        // 1. Player movement
+        // 1. Infinite Arena Player Movement + Smooth Obstacle Sliding Collision
         const input = getMoveInputVector();
         if (!hasMovedHintDismissed && Math.hypot(input.x, input.y) > 0.08) {
           hasMovedHintDismissed = true;
@@ -2108,8 +2634,8 @@
         p.x += p.vx * dt;
         p.y += p.vy * dt;
 
-        p.x = Math.max(ARENA_MARGIN + p.radius, Math.min(WORLD_W - ARENA_MARGIN - p.radius, p.x));
-        p.y = Math.max(ARENA_MARGIN + p.radius, Math.min(WORLD_H - ARENA_MARGIN - p.radius, p.y));
+        // Slide smoothly around stone pillars, statues, obelisks & altars
+        resolveCircleObstacleCollision(p, nearbyObstacles);
 
         if (Math.abs(p.vx) > 10) {
           p.facing = p.vx >= 0 ? 1 : -1;
@@ -2127,7 +2653,7 @@
           state.shakeTimer = Math.max(0, state.shakeTimer - dt);
         }
 
-        // Smooth camera tracking
+        // Smooth camera tracking in infinite world
         const camTargetX = p.x + p.vx * 0.14;
         const camTargetY = p.y + p.vy * 0.14;
         state.camera.x += (camTargetX - state.camera.x) * Math.min(1, 7.5 * dt);
@@ -2166,7 +2692,7 @@
           }
         }
 
-        // 3. Update Homing Arrows
+        // 3. Update Homing Arrows (sparks if hitting stone obstacles, pierces enemies)
         for (let i = state.arrows.length - 1; i >= 0; i--) {
           const ar = state.arrows[i];
           ar.life -= dt;
@@ -2197,6 +2723,21 @@
           ar.y += ar.vy * dt;
           ar.trail.push({ x: ar.x, y: ar.y });
           if (ar.trail.length > 9) ar.trail.shift();
+
+          // Obstacle impact check
+          let hitObstacle = false;
+          for (let o = 0; o < nearbyObstacles.length; o++) {
+            const ob = nearbyObstacles[o];
+            if (Math.hypot(ar.x - ob.x, ar.y - ob.y) <= ob.radius + 4) {
+              spawnImpactParticles(ar.x, ar.y, '#bae6fd', 5, 95);
+              hitObstacle = true;
+              break;
+            }
+          }
+          if (hitObstacle) {
+            state.arrows.splice(i, 1);
+            continue;
+          }
 
           // Check hit against enemies
           let hit = false;
@@ -2264,28 +2805,36 @@
         for (let i = state.soulOrbs.length - 1; i >= 0; i--) {
           const so = state.soulOrbs[i];
           const dx = p.x - so.x;
-          const dy = p.y - so.y;
-          const dist = Math.max(1, Math.hypot(dx, dy));
+          const dy = (p.y - 6) - so.y;
+          const dist = Math.hypot(dx, dy);
 
-          so.vx = so.vx * 0.9 + (dx / dist) * 520 * dt * 8;
-          so.vy = so.vy * 0.9 + (dy / dist) * 520 * dt * 8;
+          if (dist < 18) {
+            spawnImpactParticles(p.x, p.y - 6, '#fb7185', 6, 95);
+            addFloatingText(p.x, p.y - 34, so.healText, '#fda4af', 13);
+            syncHud();
+            state.soulOrbs.splice(i, 1);
+            continue;
+          }
+
+          so.vx = so.vx * 0.90 + (dx / Math.max(1, dist)) * 125;
+          so.vy = so.vy * 0.90 + (dy / Math.max(1, dist)) * 125;
           so.x += so.vx * dt;
           so.y += so.vy * dt;
           so.trail.push({ x: so.x, y: so.y });
-          if (so.trail.length > 7) so.trail.shift();
+          if (so.trail.length > 8) so.trail.shift();
+        }
 
-          if (dist < 22) {
-            spawnImpactParticles(p.x, p.y - 6, '#fb7185', 5, 85);
-            addFloatingText(p.x, p.y - 28, so.healText, '#fda4af', 12);
-            state.soulOrbs.splice(i, 1);
+        // 6. Infinite World Energy Orbs Spawn, Despawn Far Orbs & Pickup
+        for (let i = state.orbs.length - 1; i >= 0; i--) {
+          if (Math.hypot(state.orbs[i].x - p.x, state.orbs[i].y - p.y) > 1350) {
+            state.orbs.splice(i, 1);
           }
         }
 
-        // 6. Energy Orbs Spawn & Pickup
         state.orbSpawnTimer -= dt;
-        if (state.orbSpawnTimer <= 0 && state.orbs.length < 22) {
-          state.orbSpawnTimer = 1.35;
-          spawnOrb(undefined, undefined, Math.random() < 0.22);
+        if (state.orbSpawnTimer <= 0 && state.orbs.length < 28) {
+          state.orbSpawnTimer = 0.85;
+          spawnOrb(undefined, undefined, Math.random() < 0.24);
         }
 
         for (let i = state.orbs.length - 1; i >= 0; i--) {
@@ -2294,8 +2843,8 @@
           const dy = p.y - orb.y;
           const dist = Math.hypot(dx, dy);
 
-          if (dist < 76 && dist > 1) {
-            const pull = (1 - dist / 76) * 205 * dt;
+          if (dist < 82 && dist > 1) {
+            const pull = (1 - dist / 82) * 215 * dt;
             orb.x += (dx / dist) * pull;
             orb.y += (dy / dist) * pull;
           }
@@ -2335,26 +2884,38 @@
           }
         }
 
-        // 7. Spawn Rival & Arena Enemies (scaled by Difficulty)
+        // 7. Spawn High-Density Enemy Waves Around Camera Perimeter
+        const maxEnemies = state.diff.maxEnemiesBase + Math.min(20, state.level * 2);
         state.enemySpawnTimer -= dt;
-        const spawnInterval = Math.max(0.85, (2.5 - state.level * 0.12) * state.diff.spawnIntervalMult);
-        if (state.enemySpawnTimer <= 0 && state.enemies.length < 16) {
+        const spawnInterval = Math.max(0.45, (1.65 - state.level * 0.08) * state.diff.spawnIntervalMult);
+        if (state.enemySpawnTimer <= 0 && state.enemies.length < maxEnemies) {
           state.enemySpawnTimer = spawnInterval;
-          spawnEnemy();
+          const batchRange = state.diff.batchSizeMax - state.diff.batchSizeMin + 1;
+          const batchCount = state.diff.batchSizeMin + Math.floor(Math.random() * batchRange);
+          for (let b = 0; b < batchCount && state.enemies.length < maxEnemies; b++) {
+            spawnEnemy();
+          }
         }
 
         state.bossSpawnTimer -= dt;
-        if (state.bossSpawnTimer <= 0 && state.enemies.length < 17) {
+        if (state.bossSpawnTimer <= 0 && state.enemies.length < maxEnemies + 3) {
           state.bossSpawnTimer = state.diff.eliteInterval;
           spawnEnemy(Math.random() < 0.65 ? 'demoness' : 'monk');
         }
 
-        // 8. Enemy AI, Blade Ring Collisions, and Armor-Mitigated Incoming Damage
+        // 8. Enemy AI, Obstacle Sliding, Blade Ring Collisions & Incoming Damage
         const playerBlades = getPlayerBladePositions();
 
         for (let i = state.enemies.length - 1; i >= 0; i--) {
           const en = state.enemies[i];
           if (!en) continue;
+
+          // Recycle enemies that are left very far behind so infinite exploration stays 60fps
+          if (Math.hypot(en.x - p.x, en.y - p.y) > 1550) {
+            state.enemies.splice(i, 1);
+            continue;
+          }
+
           if (en.hitFlash > 0) en.hitFlash = Math.max(0, en.hitFlash - dt);
           if (en.hitCooldown > 0) en.hitCooldown = Math.max(0, en.hitCooldown - dt);
           if (en.slowTimer > 0) en.slowTimer = Math.max(0, en.slowTimer - dt);
@@ -2376,8 +2937,8 @@
           en.x += en.vx * dt;
           en.y += en.vy * dt;
 
-          en.x = Math.max(ARENA_MARGIN + en.radius, Math.min(WORLD_W - ARENA_MARGIN - en.radius, en.x));
-          en.y = Math.max(ARENA_MARGIN + en.radius, Math.min(WORLD_H - ARENA_MARGIN - en.radius, en.y));
+          // Enemies also collide and slide smoothly around stone obstacles!
+          resolveCircleObstacleCollision(en, nearbyObstacles);
 
           if (en.innerBlades > 0) {
             en.orbitAngle += en.omega * slowFactor * dt;
@@ -2501,8 +3062,79 @@
       }
 
       // =========================================================================
-      // 12. RENDER LOOP (Including All Skill Visual Effects)
+      // 12. RENDER LOOP (Infinite Arena, 2.5D Obstacles, Mini-Radar & Skill VFX)
       // =========================================================================
+      function renderMiniRadar() {
+        if (!radarCtx || !state) return;
+        const size = 74;
+        const half = size * 0.5;
+        const radarRange = 950;
+
+        radarCtx.clearRect(0, 0, size, size);
+
+        // Radar background
+        radarCtx.fillStyle = 'rgba(5, 22, 26, 0.88)';
+        radarCtx.beginPath();
+        radarCtx.arc(half, half, half - 1, 0, Math.PI * 2);
+        radarCtx.fill();
+
+        // Concentric range rings
+        radarCtx.strokeStyle = 'rgba(110, 231, 183, 0.16)';
+        radarCtx.lineWidth = 1;
+        radarCtx.beginPath();
+        radarCtx.arc(half, half, half * 0.55, 0, Math.PI * 2);
+        radarCtx.stroke();
+
+        const p = state.player;
+        const scale = (half - 6) / radarRange;
+
+        // Obstacles as dim stone dots
+        const obs = getObstaclesAround(p.x, p.y, radarRange);
+        radarCtx.fillStyle = 'rgba(148, 163, 184, 0.42)';
+        for (let i = 0; i < obs.length; i++) {
+          const dx = (obs[i].x - p.x) * scale;
+          const dy = (obs[i].y - p.y) * scale;
+          if (Math.hypot(dx, dy) < half - 4) {
+            radarCtx.beginPath();
+            radarCtx.arc(half + dx, half + dy, 2, 0, Math.PI * 2);
+            radarCtx.fill();
+          }
+        }
+
+        // Super orbs as gold dots
+        radarCtx.fillStyle = '#fde047';
+        for (let i = 0; i < state.orbs.length; i++) {
+          if (!state.orbs[i].isSuper) continue;
+          const dx = (state.orbs[i].x - p.x) * scale;
+          const dy = (state.orbs[i].y - p.y) * scale;
+          if (Math.hypot(dx, dy) < half - 4) {
+            radarCtx.beginPath();
+            radarCtx.arc(half + dx, half + dy, 2.2, 0, Math.PI * 2);
+            radarCtx.fill();
+          }
+        }
+
+        // Enemies (Elites purple/orange, regular crimson)
+        for (let i = 0; i < state.enemies.length; i++) {
+          const en = state.enemies[i];
+          const dx = (en.x - p.x) * scale;
+          const dy = (en.y - p.y) * scale;
+          const d = Math.hypot(dx, dy);
+          if (d < half - 3) {
+            radarCtx.fillStyle = en.kind === 'demoness' ? '#e879f9' : en.kind === 'monk' ? '#fb923c' : '#f43f5e';
+            radarCtx.beginPath();
+            radarCtx.arc(half + dx, half + dy, en.kind === 'stalker' ? 1.5 : 2.6, 0, Math.PI * 2);
+            radarCtx.fill();
+          }
+        }
+
+        // Player center beacon
+        radarCtx.fillStyle = '#34d399';
+        radarCtx.beginPath();
+        radarCtx.arc(half, half, 3, 0, Math.PI * 2);
+        radarCtx.fill();
+      }
+
       function render() {
         ctx.clearRect(0, 0, viewW, viewH);
 
@@ -2530,22 +3162,29 @@
         ctx.save();
         ctx.translate(camOffsetX, camOffsetY);
 
-        // 1. Arena Floor
+        // 1. Infinite Seamless Arena Floor aligned to camera viewport
+        const visibleLeft = state.camera.x - viewW * 0.5 - 120;
+        const visibleTop = state.camera.y - viewH * 0.5 - 120;
+        const visibleW = viewW + 240;
+        const visibleH = viewH + 240;
+
         ctx.fillStyle = '#1b5054';
-        ctx.fillRect(0, 0, WORLD_W, WORLD_H);
+        ctx.fillRect(visibleLeft, visibleTop, visibleW, visibleH);
         if (terrainPattern) {
           ctx.fillStyle = terrainPattern;
-          ctx.fillRect(0, 0, WORLD_W, WORLD_H);
+          ctx.fillRect(visibleLeft, visibleTop, visibleW, visibleH);
         }
 
-        ctx.strokeStyle = 'rgba(153, 246, 228, 0.24)';
-        ctx.lineWidth = 4;
-        ctx.strokeRect(
-          ARENA_MARGIN - 12,
-          ARENA_MARGIN - 12,
-          WORLD_W - (ARENA_MARGIN - 12) * 2,
-          WORLD_H - (ARENA_MARGIN - 12) * 2
-        );
+        // Subtle Origin Sanctuary Rune Circle at (0, 0)
+        if (Math.hypot(state.camera.x, state.camera.y) < Math.max(viewW, viewH)) {
+          ctx.save();
+          ctx.strokeStyle = 'rgba(110, 231, 183, 0.16)';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(0, 0, 155, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+        }
 
         // 2. Scorched Meteor Craters on Ground
         for (let i = 0; i < state.scorchZones.length; i++) {
@@ -2606,9 +3245,18 @@
           drawEnergyOrb(ctx, state.orbs[i], elapsedTime);
         }
 
-        // 6. Y-Sorted Characters & Orbiting Crescent Blades
+        // 6. Y-Sorted Obstacles, Characters & Orbiting Crescent Blades (2.5D Depth!)
         const playerBlades = getPlayerBladePositions();
+        const visibleObstacles = getObstaclesAround(state.camera.x, state.camera.y, Math.max(viewW, viewH) * 0.85);
         const renderables = [];
+
+        for (let i = 0; i < visibleObstacles.length; i++) {
+          const ob = visibleObstacles[i];
+          renderables.push({
+            y: ob.y,
+            draw: () => drawObstacle25D(ctx, ob, elapsedTime)
+          });
+        }
 
         renderables.push({
           y: state.player.y,
@@ -2662,12 +3310,12 @@
           renderables[i].draw();
         }
 
-        // 7. Homing Arcane Arrows with Glowing Trails
+        // 7. Homing Arcane Arrows
         for (let i = 0; i < state.arrows.length; i++) {
           const ar = state.arrows[i];
           if (ar.trail.length > 1) {
             ctx.save();
-            ctx.strokeStyle = 'rgba(56, 189, 248, 0.55)';
+            ctx.strokeStyle = 'rgba(56, 189, 248, 0.52)';
             ctx.lineWidth = 4;
             ctx.lineCap = 'round';
             ctx.beginPath();
@@ -2704,7 +3352,6 @@
           const my = m.startY + (m.ty - m.startY) * p;
 
           ctx.save();
-          // Blazing tail
           const tailGrad = ctx.createLinearGradient(mx, my, mx + 55, my - 115);
           tailGrad.addColorStop(0, 'rgba(254, 240, 138, 0.95)');
           tailGrad.addColorStop(0.45, 'rgba(249, 115, 22, 0.75)');
@@ -2717,7 +3364,6 @@
           ctx.closePath();
           ctx.fill();
 
-          // Molten meteor core
           ctx.shadowColor = '#f97316';
           ctx.shadowBlur = 22;
           ctx.fillStyle = '#fef08a';
@@ -2737,7 +3383,6 @@
             ctx.shadowColor = '#a855f7';
             ctx.shadowBlur = 16;
 
-            // Outer electric glow
             ctx.strokeStyle = '#38bdf8';
             ctx.lineWidth = 5.5;
             ctx.lineCap = 'round';
@@ -2749,7 +3394,6 @@
             }
             ctx.stroke();
 
-            // Inner white-hot core
             ctx.strokeStyle = '#f8fafc';
             ctx.lineWidth = 2;
             ctx.stroke();
@@ -2813,7 +3457,7 @@
 
         ctx.restore();
 
-        // 12. Atmospheric Vignette & Touch Joystick Indicator
+        // 12. Atmospheric Vignette, Touch Joystick Indicator & Mini-Radar
         const vig = ctx.createRadialGradient(
           viewW * 0.5,
           viewH * 0.45,
@@ -2827,7 +3471,7 @@
         ctx.fillStyle = vig;
         ctx.fillRect(0, 0, viewW, viewH);
 
-        if (pointer.active && !state.gameOver && !state.pausedForLevelUp) {
+        if (pointer.active && !state.gameOver && !state.pausedByPlayer && !state.pausedForLevelUp) {
           const dx = pointer.currX - pointer.startX;
           const dy = pointer.currY - pointer.startY;
           const dist = Math.hypot(dx, dy);
@@ -2851,6 +3495,8 @@
           ctx.fill();
           ctx.restore();
         }
+
+        renderMiniRadar();
       }
 
       function gameLoop(timestamp) {
